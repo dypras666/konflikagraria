@@ -1,0 +1,583 @@
+<title>Peta Konflik Agraria Tulang Bawang</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Public+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Leaflet 1.9.4 (BSD-2) */
+__LEAFLET_CSS__
+</style>
+<style>
+/* Layout: full-height app — header strip, map on the left, case ledger on the right; stacks map-over-ledger on phones */
+:root{
+  --bg:#eef1ec; --surface:#fbfcfa; --ink:#1c2420; --muted:#5b6861; --line:#d4dbd5;
+  --sea:#d9e4e6; --land:#e4e9e1; --land-line:#b9c4bb; --accent:#1f5b4b; --accent-ink:#ffffff;
+  --r0:#f2e5c9; --r1:#e8c88f; --r2:#d89c55; --r3:#b9692f; --r4:#87391b; --r-empty:#f4f6f2;
+  --st-lapor:#5d6f86; --st-verif:#6b5aa6; --st-mediasi:#b7801a; --st-hukum:#b23a2a; --st-selesai:#2f7d4f;
+  --warn-bg:#fbf0d9; --warn-ink:#6d4a07;
+  --f-display:"Archivo","Arial Narrow",system-ui,sans-serif;
+  --f-body:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#111715; --surface:#182019; --ink:#e3eae5; --muted:#93a29a; --line:#2b3631;
+  --sea:#0d1416; --land:#1c2420; --land-line:#334039; --accent:#6cc3a5; --accent-ink:#0d1714;
+  --r0:#3a3324; --r1:#6b5530; --r2:#9a6a33; --r3:#c47b3b; --r4:#ee9a5a; --r-empty:#1f2823;
+  --st-lapor:#8ea0b8; --st-verif:#a593e0; --st-mediasi:#e0a63c; --st-hukum:#ec6b58; --st-selesai:#5cc489;
+  --warn-bg:#3a2e14; --warn-ink:#f1d491; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#111715; --surface:#182019; --ink:#e3eae5; --muted:#93a29a; --line:#2b3631;
+  --sea:#0d1416; --land:#1c2420; --land-line:#334039; --accent:#6cc3a5; --accent-ink:#0d1714;
+  --r0:#3a3324; --r1:#6b5530; --r2:#9a6a33; --r3:#c47b3b; --r4:#ee9a5a; --r-empty:#1f2823;
+  --st-lapor:#8ea0b8; --st-verif:#a593e0; --st-mediasi:#e0a63c; --st-hukum:#ec6b58; --st-selesai:#5cc489;
+  --warn-bg:#3a2e14; --warn-ink:#f1d491; color-scheme:dark}
+
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:14px;line-height:1.45}
+*{box-sizing:border-box}
+button,select,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.app{height:100%;display:grid;grid-template-rows:auto 1fr auto}
+header.top{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding-block:10px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  border-bottom:1px solid var(--line);background:var(--surface)}
+.brand{display:flex;flex-direction:column;min-width:0}
+.brand h1{margin:0;font-family:var(--f-display);font-weight:800;font-size:18px;letter-spacing:-.01em;text-wrap:balance}
+.brand small{color:var(--muted);font-size:12px}
+.crumbs{display:flex;align-items:center;gap:6px;font-size:13px;flex-wrap:wrap}
+.crumbs button{background:none;border:0;padding:2px 4px;border-radius:4px;color:var(--accent);cursor:pointer;font-weight:600}
+.crumbs button[aria-current="true"]{color:var(--ink);cursor:default}
+.crumbs span.sep{color:var(--muted)}
+.demo{margin-left:auto;background:var(--warn-bg);color:var(--warn-ink);font-size:12px;padding:4px 10px;border-radius:999px;font-weight:600}
+
+.main{display:grid;grid-template-columns:minmax(0,1fr) 400px;min-height:0}
+#map{min-height:0;background:var(--sea);font-family:var(--f-body)}
+#map.placing{cursor:crosshair}
+aside{min-height:0;overflow:auto;border-left:1px solid var(--line);background:var(--surface);
+  padding:16px max(16px,env(safe-area-inset-right,0px)) 24px 16px;display:flex;flex-direction:column;gap:18px}
+@media (max-width:860px){
+  .app{height:auto}
+  .main{grid-template-columns:1fr}
+  #map{height:62vh;min-height:360px}
+  aside{border-left:0;border-top:1px solid var(--line);padding-left:max(16px,env(safe-area-inset-left,0px))}
+  .demo{margin-left:0}
+}
+
+.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:600}
+h2.scope{margin:2px 0 0;font-family:var(--f-display);font-size:24px;font-weight:700;line-height:1.15;text-wrap:balance}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.kpi{background:var(--surface);padding:10px 12px}
+.kpi b{display:block;font-family:var(--f-mono);font-size:20px;font-weight:500;font-variant-numeric:tabular-nums}
+.kpi span{font-size:12px;color:var(--muted)}
+
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.filters select{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:6px 8px;font-size:13px;min-width:0;flex:1 1 110px}
+
+.status-bar{display:flex;height:10px;border-radius:5px;overflow:hidden;background:var(--line)}
+.status-bar i{display:block;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;color:var(--muted);margin-top:8px}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.dot{width:9px;height:9px;border-radius:50%;display:inline-block;flex:none}
+
+.rank{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.rank li button{width:100%;display:grid;grid-template-columns:minmax(0,1fr) 110px 28px;align-items:center;gap:10px;
+  background:none;border:0;border-bottom:1px solid var(--line);padding:7px 2px;text-align:left;cursor:pointer}
+.rank li button:hover{background:var(--bg)}
+.rank .bar{height:6px;border-radius:3px;background:var(--line);overflow:hidden}
+.rank .bar i{display:block;height:100%;background:var(--r3)}
+.rank .n{font-family:var(--f-mono);text-align:right;font-variant-numeric:tabular-nums}
+.rank .zero{color:var(--muted)}
+
+.kampung{border-top:1px solid var(--line);padding-top:10px}
+.kampung h3{margin:0 0 6px;font-size:13px;font-weight:600;display:flex;justify-content:space-between;gap:8px}
+.kampung h3 span{font-family:var(--f-mono);color:var(--muted);font-weight:400}
+.case{width:100%;text-align:left;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:8px 10px;margin-bottom:6px;cursor:pointer;display:grid;gap:3px}
+.case:hover,.case[aria-pressed="true"]{border-color:var(--accent)}
+.case .row{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.case .id{font-family:var(--f-mono);font-size:11px;color:var(--muted)}
+.case .t{font-weight:600;font-size:13px}
+.case .meta{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.pill{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:600;white-space:nowrap}
+.local{font-size:10px;font-weight:600;color:var(--accent);border:1px solid currentColor;border-radius:4px;padding:0 4px;margin-left:6px}
+
+.btn{border:1px solid var(--line);background:var(--surface);border-radius:6px;padding:8px 12px;cursor:pointer;font-weight:600;font-size:13px}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn:hover{filter:brightness(1.05)}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.hint{font-size:12px;color:var(--muted);margin:0}
+.note{font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px;margin:0}
+.note a{color:var(--accent)}
+
+form.add{display:grid;grid-template-columns:1fr 1fr;gap:10px;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px}
+form.add label{display:grid;gap:4px;font-size:12px;color:var(--muted);min-width:0}
+form.add .full{grid-column:1/-1}
+form.add input,form.add select{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:7px 8px;font-size:16px;color:var(--ink);min-width:0;width:100%}
+form.add .err{grid-column:1/-1;color:var(--st-hukum);font-size:12px;margin:0}
+
+/* Map furniture */
+.leaflet-container{background:var(--sea);font:inherit}
+.leaflet-control-attribution{background:color-mix(in srgb,var(--surface) 85%,transparent)!important;color:var(--muted)}
+.leaflet-control-attribution a{color:var(--accent)}
+.leaflet-bar a{background:var(--surface);color:var(--ink);border-bottom-color:var(--line)}
+.leaflet-bar a:hover{background:var(--bg)}
+.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:var(--surface);color:var(--ink);box-shadow:0 4px 18px rgba(0,0,0,.22)}
+.leaflet-popup-content{margin:12px 14px;font-size:13px;line-height:1.45}
+.leaflet-container a.leaflet-popup-close-button{color:var(--muted)}
+.pop h4{margin:2px 0 6px;font-size:14px;font-family:var(--f-display)}
+.pop dl{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;margin:6px 0 0;font-size:12px}
+.pop dt{color:var(--muted)} .pop dd{margin:0;font-variant-numeric:tabular-nums}
+.kec-label{background:none;border:0}
+.kec-label div{transform:translate(-50%,-50%);display:inline-flex;flex-direction:column;align-items:center;pointer-events:none;white-space:nowrap}
+.kec-label b,.kec-label em{pointer-events:auto;cursor:pointer}
+.kec-label b:hover,.kec-label:focus-visible b{background:var(--r4);color:#fff;border-color:var(--r4)}
+.plist{list-style:none;margin:0;padding:0;max-height:220px;overflow:auto;display:grid;gap:2px}
+.plist button{display:flex;gap:8px;align-items:flex-start;width:100%;text-align:left;background:none;border:0;padding:6px 4px;border-radius:4px;cursor:pointer;color:var(--ink)}
+.plist button:hover{background:var(--bg)}
+.plist .dot{margin-top:5px}
+.plist b{display:block;font-size:12.5px;font-weight:600}
+.plist small{color:var(--muted);font-size:11px}
+.app footer{display:flex;flex-wrap:wrap;gap:4px 12px;justify-content:space-between;align-items:center;font-size:11.5px;color:var(--muted);background:var(--surface);border-top:1px solid var(--line);padding-block:6px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.app footer .ver{font-family:var(--f-mono);color:var(--ink)}
+.kec-label b{font-family:var(--f-mono);font-weight:500;background:var(--surface);color:var(--ink);border:1.5px solid var(--r4);border-radius:999px;padding:0 7px;font-size:12px;line-height:20px;min-width:22px;text-align:center}
+.kec-label b.z{border-color:var(--land-line);color:var(--muted)}
+.kec-label em{font-style:normal;font-size:11px;font-weight:600;color:var(--ink);text-shadow:0 0 3px var(--surface),0 0 3px var(--surface),0 0 3px var(--surface);margin-top:2px}
+.tb-badge{background:none;border:0}
+.tb-badge div{transform:translate(-50%,-50%);background:var(--r4);color:#fff;font-family:var(--f-display);font-weight:700;border-radius:8px;padding:6px 10px;text-align:center;line-height:1.1;box-shadow:0 2px 8px rgba(0,0,0,.25);white-space:nowrap;cursor:pointer}
+.tb-badge small{display:block;font-family:var(--f-body);font-weight:500;font-size:11px;opacity:.9}
+.map-hint{position:absolute;z-index:1000;left:50%;transform:translateX(-50%);top:12px;background:var(--ink);color:var(--surface);padding:6px 6px 6px 14px;border-radius:999px;font-size:12px;font-weight:600;display:flex;gap:8px;align-items:center;white-space:nowrap;max-width:calc(100% - 24px)}
+.map-hint button{background:var(--surface);color:var(--ink);border:0;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:600;cursor:pointer}
+.draft-pin span{display:block;width:22px;height:22px;border-radius:50%;background:var(--accent);border:3px solid var(--ink);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 35%,transparent);cursor:grab}
+#n-loc{margin:0;font-weight:600;color:var(--ink)} #n-loc[data-bad="1"]{color:var(--st-hukum)}
+.scale-key{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:8px 10px;font-size:11px;color:var(--muted)}
+.scale-key .ramp{display:flex;gap:2px;margin-top:4px}
+.scale-key .ramp i{width:22px;height:8px;display:block}
+.scale-key .ticks{display:flex;justify-content:space-between;font-family:var(--f-mono);margin-top:2px}
+@media (max-width:860px){
+  header.top{padding-block:8px;gap:4px 12px}
+  .brand h1{font-size:16px}
+  .brand small{display:none}
+  .demo{font-size:11px;padding:3px 8px}
+  #map{height:58vh;min-height:340px}
+  #map.lowzoom .kec-label em{display:none}
+  .kec-label b{line-height:26px;min-width:28px;font-size:13px;padding:0 8px}
+  .filters select{font-size:16px;padding:8px}
+  .rank li button{padding:11px 2px;grid-template-columns:minmax(0,1fr) 84px 28px}
+  .case{padding:10px 12px}
+  .btn{padding:11px 14px}
+  .leaflet-bottom.leaflet-left{margin-bottom:22px}
+  .scale-key{padding:6px 8px}
+  .leaflet-control-attribution{font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100vw}
+  .leaflet-touch .leaflet-bar a{width:36px;height:36px;line-height:36px}
+  .app footer{justify-content:flex-start}
+  .map-hint{white-space:normal;border-radius:14px;text-align:left}
+}
+.leaflet-control-layers-toggle{width:auto!important;height:auto!important;padding:7px 10px;font-size:12px;font-weight:600;color:var(--ink)!important;text-decoration:none}
+.leaflet-control-layers-toggle::after{content:"Peta dasar ▾"}
+.leaflet-control-layers-expanded .leaflet-control-layers-toggle{display:none}
+.leaflet-control-layers label{padding:3px 0;font-size:13px}
+.map-chip{position:absolute;z-index:900;right:10px;bottom:30px;background:var(--accent);color:var(--accent-ink);border:0;border-radius:999px;padding:10px 16px;font-weight:600;font-size:13px;box-shadow:0 3px 12px rgba(0,0,0,.3);cursor:pointer;white-space:nowrap;max-width:calc(100% - 190px);overflow:hidden;text-overflow:ellipsis}
+.to-map{position:fixed;z-index:1200;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--surface);border:0;border-radius:999px;padding:10px 14px;font-weight:600;font-size:13px;box-shadow:0 3px 12px rgba(0,0,0,.3);cursor:pointer}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+
+<div class="app">
+  <header class="top">
+    <div class="brand">
+      <h1>SIG Konflik Agraria Tulang Bawang</h1>
+      <small>Provinsi Lampung · pemetaan kasus per kecamatan dan kampung</small>
+    </div>
+    <nav class="crumbs" id="crumbs" aria-label="Tingkat wilayah"></nav>
+    <span class="demo">Data contoh, bukan kasus nyata</span>
+  </header>
+  <div class="main">
+    <div id="map" role="region" aria-label="Peta"></div>
+    <aside id="panel" aria-live="polite"></aside>
+  </div>
+  <footer><span>SIG Konflik Agraria Tulang Bawang · purwarupa dengan data contoh</span><span>Versi <span class="ver">__VERSION__</span> · diperbarui __BUILD_DATE__</span></footer>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
+<script>
+const BUNDLE = __DATA__;
+const LAMPUNG = __LAMPUNG__;
+const STATUS = [
+  {k:'Dilaporkan',v:'--st-lapor'},{k:'Verifikasi',v:'--st-verif'},{k:'Mediasi',v:'--st-mediasi'},
+  {k:'Proses hukum',v:'--st-hukum'},{k:'Selesai',v:'--st-selesai'}];
+const JENIS = ['Perkebunan','Tambak & pesisir','Kehutanan','Tanah ulayat','Infrastruktur','Antar-warga'];
+const STORE_KEY = 'ka-tuba-local-cases-v1';
+const fmt = n => n.toLocaleString('id-ID');
+const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const statusVar = k => (STATUS.find(s => s.k === k) || STATUS[0]).v;
+
+function loadLocal(){ try { return JSON.parse(localStorage.getItem(STORE_KEY) || '[]'); } catch(e){ return []; } }
+function saveLocal(list){ try { localStorage.setItem(STORE_KEY, JSON.stringify(list)); return true; } catch(e){ return false; } }
+
+const state = {
+  cases: BUNDLE.cases.concat(loadLocal().map(c => ({...c, local:true}))),
+  filter: {jenis:'', status:'', tahun:''},
+  level: 'kab',      // 'prov' | 'kab' | 'kec'
+  kec: null,
+  caseId: null,
+  placing: false, draft: null
+};
+
+/* ---------- map ---------- */
+const map = L.map('map', {zoomSnap:0.25, minZoom:7, maxZoom:15, attributionControl:true, zoomControl:true});
+map.attributionControl.setPrefix(false);
+map.attributionControl.addAttribution('Batas © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>, BIG');
+
+const provLayer = L.geoJSON(LAMPUNG, {
+  style: f => ({color: css('--land-line'), weight: 1, fillColor: css('--land'), fillOpacity: f.properties.nama === 'Tulang Bawang' ? 0 : 1}),
+  onEachFeature: (f, l) => {
+    if (f.properties.nama === 'Tulang Bawang') { l.on('click', () => goKab()); return; }
+    l.bindTooltip(`${esc(f.properties.nama)} · belum ada data`, {sticky:true, direction:'top'});
+  }
+}).addTo(map);
+/*__BASEMAP__*/
+const tbFeature = LAMPUNG.features.find(f => f.properties.nama === 'Tulang Bawang');
+const tbBounds = L.geoJSON(tbFeature).getBounds();
+const provBounds = provLayer.getBounds();
+
+let kecLayer, labelLayer = L.layerGroup().addTo(map), caseLayer = L.layerGroup().addTo(map), tbBadge = null, draftMarker = null;
+const kecByName = {};
+
+function filtered(){
+  const f = state.filter;
+  return state.cases.filter(c => (!f.jenis || c.jenis === f.jenis) && (!f.status || c.status === f.status) && (!f.tahun || c.tahun >= +f.tahun));
+}
+function countsByKec(list){
+  const m = {}; BUNDLE.kec.features.forEach(f => m[f.properties.nama] = 0);
+  list.forEach(c => m[c.kec] = (m[c.kec] || 0) + 1); return m;
+}
+function rampColor(n, max){
+  if (!n) return css('--r-empty');
+  const steps = ['--r0','--r1','--r2','--r3','--r4'];
+  const i = Math.min(4, Math.floor((n / Math.max(max,1)) * 4.999));
+  return css(steps[i]);
+}
+
+function drawKec(){
+  const list = filtered(), counts = countsByKec(list);
+  const max = Math.max(1, ...Object.values(counts));
+  if (!kecLayer){
+    kecLayer = L.geoJSON(BUNDLE.kec, {
+      onEachFeature: (f, l) => {
+        kecByName[f.properties.nama] = l;
+        l.on('click', e => { if (state.placing) return placeAt(e.latlng); goKec(f.properties.nama); });
+        l.on('mouseover', () => l.setStyle({weight: 2.5}));
+        l.on('mouseout', () => styleKec());
+      }
+    }).addTo(map);
+  }
+  kecLayer._counts = counts; kecLayer._max = max;
+  styleKec();
+  labelLayer.clearLayers();
+  const showLabels = state.level !== 'prov';
+  if (showLabels){
+    BUNDLE.kec.features.forEach(f => {
+      const n = counts[f.properties.nama], name = f.properties.nama;
+      const hide = state.level === 'kec' && name !== state.kec;
+      if (hide) return;
+      L.marker(f.properties.lp, {interactive:true, keyboard:true, title:`Buka Kec. ${name} (${n} kasus)`, icon: L.divIcon({className:'kec-label', iconSize:[0,0],
+        html:`<div><b class="${n ? '' : 'z'}">${state.level === 'kec' ? n + ' kasus' : n}</b><em>${esc(name)}</em></div>`})})
+        .on('click', () => { if (state.placing) return; if (state.kec === name) openKecPopup(name); else goKec(name); })
+        .addTo(labelLayer);
+    });
+  }
+  if (tbBadge) { map.removeLayer(tbBadge); tbBadge = null; }
+  if (state.level === 'prov'){
+    tbBadge = L.marker(tbBounds.getCenter(), {icon: L.divIcon({className:'tb-badge', iconSize:[0,0],
+      html:`<div>${list.length} konflik<small>Tulang Bawang · klik untuk buka</small></div>`})}).on('click', goKab).addTo(map);
+  }
+  drawCases(list);
+}
+function styleKec(){
+  if (!kecLayer) return;
+  const counts = kecLayer._counts, max = kecLayer._max;
+  kecLayer.eachLayer(l => {
+    const name = l.feature.properties.nama, sel = state.kec === name;
+    const dim = state.level === 'kec' && !sel;
+    l.setStyle({color: sel ? css('--ink') : css('--surface'), weight: sel ? 2.5 : 1.2,
+      fillColor: rampColor(counts[name], max), fillOpacity: (dim ? 0.35 : (state.level === 'prov' ? 0.75 : 0.9)) * (document.documentElement.classList.contains('has-basemap') ? 0.6 : 1)});
+  });
+}
+function drawCases(list){
+  caseLayer.clearLayers();
+  const showAll = map.getZoom() >= 10.5 && state.level !== 'prov';
+  const pts = state.level === 'kec' ? list.filter(c => c.kec === state.kec) : (showAll ? list : []);
+  pts.forEach(c => {
+    const selected = c.id === state.caseId;
+    const m = L.circleMarker([c.lat, c.lng], {radius: (selected ? 9 : 6.5) + (isNarrow() ? 2.5 : 0), weight: selected ? 3 : 1.5,
+      color: css('--surface'), fillColor: css(statusVar(c.status)), fillOpacity: 1})
+      .bindPopup(popupHtml(c), {maxWidth: 280})
+      .on('click', () => { state.caseId = c.id; renderPanel(); });
+    m._caseId = c.id;
+    m.addTo(caseLayer);
+  });
+}
+function popupHtml(c){
+  return `<div class="pop"><span class="id" style="font-family:var(--f-mono);font-size:11px;color:var(--muted)">${esc(c.id)}</span>
+  <h4>${esc(c.judul)}</h4>
+  <span class="pill"><i class="dot" style="background:var(${statusVar(c.status)})"></i>${esc(c.status)}</span>
+  <dl><dt>Lokasi</dt><dd>Kp. ${esc(c.kampung)}, Kec. ${esc(c.kec)}</dd>
+  <dt>Jenis</dt><dd>${esc(c.jenis)}</dd><dt>Pihak</dt><dd>Warga vs ${esc(c.pihak)}</dd>
+  <dt>Luas</dt><dd>${fmt(c.luas)} ha</dd><dt>Terdampak</dt><dd>${fmt(c.kk)} KK</dd><dt>Sejak</dt><dd>${c.tahun}</dd></dl></div>`;
+}
+const isNarrow = () => window.matchMedia('(max-width:860px)').matches;
+const mapEl = document.getElementById('map');
+function syncZoomClass(){ mapEl.classList.toggle('lowzoom', map.getZoom() < 10.4); }
+map.on('zoomend', () => { syncZoomClass(); drawCases(filtered()); });
+let chipEl = null;
+function renderChip(){
+  if (chipEl) { chipEl.remove(); chipEl = null; }
+  if (!isNarrow() || state.level !== 'kec' || state.draft || state.placing) return;
+  const n = filtered().filter(c => c.kec === state.kec).length;
+  chipEl = document.createElement('button'); chipEl.type = 'button'; chipEl.className = 'map-chip';
+  chipEl.textContent = `Lihat ${n} kasus ↓`;
+  L.DomEvent.disableClickPropagation(chipEl);
+  chipEl.onclick = () => document.getElementById('panel').scrollIntoView({behavior:'smooth', block:'start'});
+  mapEl.appendChild(chipEl);
+}
+const toMap = document.createElement('button'); toMap.type = 'button'; toMap.className = 'to-map'; toMap.textContent = '↑ Peta'; toMap.hidden = true;
+toMap.onclick = () => window.scrollTo({top:0, behavior:'smooth'});
+document.body.appendChild(toMap);
+function syncToMap(){ toMap.hidden = !(isNarrow() && mapEl.getBoundingClientRect().bottom < 80); }
+window.addEventListener('scroll', syncToMap, {passive:true}); window.addEventListener('resize', () => { syncToMap(); renderChip(); });
+map.on('click', e => { if (state.placing) placeAt(e.latlng); });
+
+/* ---------- navigation ---------- */
+function goProv(){ state.level='prov'; state.kec=null; state.caseId=null; map.flyToBounds(provBounds, {padding:[20,20], duration:.6}); refresh(); }
+function goKab(){ state.level='kab'; state.kec=null; state.caseId=null; map.flyToBounds(tbBounds, {padding:[24,24], duration:.6}); refresh(); }
+function openKecPopup(name){
+  const f = BUNDLE.kec.features.find(x => x.properties.nama === name);
+  const list = filtered().filter(c => c.kec === name);
+  const rows = list.map(c => `<li><button type="button" data-pcase="${esc(c.id)}"><i class="dot" style="background:var(${statusVar(c.status)})"></i><span><b>${esc(c.judul)}</b><small>Kp. ${esc(c.kampung)} · ${esc(c.status)}</small></span></button></li>`).join('');
+  const html = `<div class="pop"><span class="eyebrow">Kecamatan</span><h4>${esc(name)}</h4><p style="margin:0 0 6px;color:var(--muted)">${list.length} kasus${state.filter.jenis||state.filter.status||state.filter.tahun ? ' (sesuai saringan)' : ''}</p>${list.length ? `<ul class="plist">${rows}</ul>` : ''}</div>`;
+  const pop = L.popup({maxWidth: 300, offset:[0,-6], autoPanPaddingTopLeft:[60,20], autoPanPaddingBottomRight:[20,20]}).setLatLng(f.properties.lp).setContent(html).openOn(map);
+  const el = pop.getElement();
+  el && el.querySelectorAll('[data-pcase]').forEach(b => b.onclick = () => { map.closePopup(); focusCase(b.dataset.pcase); });
+  revealPanel();
+}
+function revealPanel(){ document.getElementById('panel').scrollTop = 0; }
+function goKec(name){ state.level='kec'; state.kec=name; state.caseId=null; map.flyToBounds(kecByName[name].getBounds(), {padding:[40,40], duration:.6, maxZoom:12.5}); refresh(); revealPanel(); }
+function focusCase(id){
+  const c = state.cases.find(x => x.id === id); if (!c) return;
+  if (state.kec !== c.kec){ state.level='kec'; state.kec=c.kec; }
+  state.caseId = id; refresh();
+  if (isNarrow()) window.scrollTo({top:0, behavior:'smooth'});
+  map.flyTo([c.lat, c.lng], Math.max(map.getZoom(), 12), {duration:.5});
+  caseLayer.eachLayer(m => { if (m._caseId === id) setTimeout(() => m.openPopup(), 520); });
+}
+
+function renderCrumbs(){
+  const el = document.getElementById('crumbs');
+  const parts = [{t:'Lampung', on:goProv, cur: state.level==='prov'}, {t:'Tulang Bawang', on:goKab, cur: state.level==='kab'}];
+  if (state.kec) parts.push({t:'Kec. ' + state.kec, cur:true});
+  el.innerHTML = '';
+  parts.forEach((p, i) => {
+    if (i) { const s = document.createElement('span'); s.className='sep'; s.textContent='›'; el.appendChild(s); }
+    const b = document.createElement('button'); b.textContent = p.t; b.setAttribute('aria-current', p.cur ? 'true' : 'false');
+    if (!p.cur && p.on) b.onclick = p.on; el.appendChild(b);
+  });
+}
+
+/* ---------- panel ---------- */
+function statusBlock(list){
+  const total = list.length || 1;
+  const bars = STATUS.map(s => { const n = list.filter(c => c.status === s.k).length;
+    return n ? `<i style="width:${n/total*100}%;background:var(${s.v})" title="${s.k}: ${n}"></i>` : ''; }).join('');
+  const leg = STATUS.map(s => `<span><i class="dot" style="background:var(${s.v})"></i>${s.k} ${list.filter(c => c.status === s.k).length}</span>`).join('');
+  return `<div><div class="eyebrow" style="margin-bottom:6px">Status penanganan</div><div class="status-bar">${bars}</div><div class="legend">${leg}</div></div>`;
+}
+function kpis(list){
+  const luas = list.reduce((a,c) => a + c.luas, 0), kk = list.reduce((a,c) => a + c.kk, 0);
+  return `<div class="kpis"><div class="kpi"><b>${fmt(list.length)}</b><span>kasus</span></div>
+  <div class="kpi"><b>${fmt(luas)}</b><span>hektare</span></div><div class="kpi"><b>${fmt(kk)}</b><span>KK terdampak</span></div></div>`;
+}
+function filtersHtml(){
+  const f = state.filter;
+  const years = [...new Set(state.cases.map(c => c.tahun))].sort();
+  return `<div class="filters" role="group" aria-label="Saring kasus">
+    <select id="f-jenis" aria-label="Jenis konflik"><option value="">Semua jenis</option>${JENIS.map(j => `<option ${f.jenis===j?'selected':''}>${j}</option>`).join('')}</select>
+    <select id="f-status" aria-label="Status"><option value="">Semua status</option>${STATUS.map(s => `<option ${f.status===s.k?'selected':''}>${s.k}</option>`).join('')}</select>
+    <select id="f-tahun" aria-label="Tahun mulai"><option value="">Semua tahun</option>${years.map(y => `<option value="${y}" ${+f.tahun===y?'selected':''}>Sejak ${y}</option>`).join('')}</select>
+  </div>`;
+}
+function caseCard(c){
+  return `<button class="case" data-case="${esc(c.id)}" aria-pressed="${c.id===state.caseId}">
+    <span class="row"><span class="id">${esc(c.id)}${c.local ? '<span class="local">LOKAL</span>' : ''}</span>
+      <span class="pill"><i class="dot" style="background:var(${statusVar(c.status)})"></i>${esc(c.status)}</span></span>
+    <span class="t">${esc(c.judul)}</span>
+    <span class="meta">${esc(c.jenis)} · ${fmt(c.luas)} ha · ${fmt(c.kk)} KK · sejak ${c.tahun}</span></button>`;
+}
+
+function renderPanel(){
+  const p = document.getElementById('panel');
+  const list = filtered();
+  if (state.draft) { p.innerHTML = formHtml(); bindForm(); return; }
+  let html = '';
+  if (state.level === 'kec'){
+    const kl = list.filter(c => c.kec === state.kec);
+    const byKp = {}; kl.forEach(c => (byKp[c.kampung] ||= []).push(c));
+    const kps = BUNDLE.kampung[state.kec] || [];
+    const quiet = kps.filter(k => !byKp[k]);
+    html += `<div><div class="eyebrow">Kecamatan · ${kps.length} kampung</div><h2 class="scope">${esc(state.kec)}</h2></div>
+      ${kpis(kl)}${filtersHtml()}${kl.length ? statusBlock(kl) : ''}
+      <div>${Object.keys(byKp).sort((a,b) => byKp[b].length - byKp[a].length).map(k => `
+        <div class="kampung"><h3>Kampung ${esc(k)}<span>${byKp[k].length} kasus</span></h3>${byKp[k].map(caseCard).join('')}</div>`).join('')
+        || '<p class="hint">Tidak ada kasus yang cocok dengan saringan di kecamatan ini.</p>'}</div>
+      <p class="hint">Angka di tengah peta adalah jumlah kasus. Titik berwarna adalah lokasi tiap kasus; klik titik untuk detailnya.</p>
+      ${quiet.length ? `<p class="hint">Belum ada laporan: ${quiet.map(esc).join(', ')}.</p>` : ''}
+      <div class="actions"><button class="btn primary" id="add">Catat kasus baru</button><button class="btn" id="back">Kembali ke kabupaten</button></div>`;
+  } else {
+    const counts = countsByKec(list);
+    const rows = Object.entries(counts).sort((a,b) => b[1]-a[1] || a[0].localeCompare(b[0]));
+    const max = Math.max(1, ...rows.map(r => r[1]));
+    html += `<div><div class="eyebrow">Kabupaten · 15 kecamatan · ${Object.values(BUNDLE.kampung).flat().length} kampung</div><h2 class="scope">Tulang Bawang</h2></div>
+      ${kpis(list)}${filtersHtml()}${statusBlock(list)}
+      <div><div class="eyebrow" style="margin-bottom:4px">Kasus per kecamatan</div>
+      <ul class="rank">${rows.map(([k,n]) => `<li><button data-kec="${esc(k)}"><span class="${n?'':'zero'}">${esc(k)}</span>
+        <span class="bar"><i style="width:${n/max*100}%"></i></span><span class="n ${n?'':'zero'}">${n}</span></button></li>`).join('')}</ul></div>
+      <div class="actions"><button class="btn primary" id="add">Catat kasus baru</button></div>
+      <p class="hint">Angka di peta adalah jumlah kasus per kecamatan; klik angka atau wilayahnya untuk membuka kecamatan. Di dalam kecamatan, titik berwarna adalah lokasi tiap kasus.</p>`;
+  }
+  html += `<p class="note">Kasus, pihak, luas, dan jumlah KK di halaman ini adalah <b>data contoh</b> untuk purwarupa. Nama kecamatan dan kampung serta batas wilayah adalah data asli. Titik kasus diletakkan secara acak di dalam kecamatannya. Kasus yang Anda catat tersimpan hanya di peramban ini.</p>`;
+  p.innerHTML = html;
+  p.querySelectorAll('[data-kec]').forEach(b => b.onclick = () => goKec(b.dataset.kec));
+  p.querySelectorAll('[data-case]').forEach(b => b.onclick = () => focusCase(b.dataset.case));
+  const back = p.querySelector('#back'); if (back) back.onclick = goKab;
+  p.querySelector('#add').onclick = startPlacing;
+  ['jenis','status','tahun'].forEach(k => { const s = p.querySelector('#f-'+k); s.onchange = () => { state.filter[k] = s.value; refresh(); }; });
+}
+
+/* ---------- add case ---------- */
+let hintEl = null;
+function startPlacing(){
+  state.placing = true; document.getElementById('map').classList.add('placing'); renderChip();
+  hintEl = document.createElement('div'); hintEl.className = 'map-hint';
+  hintEl.innerHTML = '<span>Klik lokasi kasus di peta</span><button type="button">atau ketik koordinat</button>';
+  L.DomEvent.disableClickPropagation(hintEl);
+  hintEl.querySelector('button').onclick = () => {
+    const c = state.kec ? L.latLng(BUNDLE.kec.features.find(f => f.properties.nama === state.kec).properties.lp) : L.latLng(BUNDLE.kec.features[0].properties.lp);
+    placeAt(c);
+    setTimeout(() => { const el = document.getElementById('n-lat'); el && (el.select(), el.focus()); }, 0);
+  };
+  document.getElementById('map').appendChild(hintEl);
+  if (state.level === 'prov') goKab();
+  if (window.matchMedia('(max-width:860px)').matches) document.getElementById('map').scrollIntoView({behavior:'smooth'});
+}
+function stopPlacing(){ state.placing = false; document.getElementById('map').classList.remove('placing'); if (hintEl) { hintEl.remove(); hintEl = null; } }
+function inRing(pt, ring){ let x=pt[0], y=pt[1], ins=false;
+  for (let i=0, j=ring.length-1; i<ring.length; j=i++){ const xi=ring[i][0], yi=ring[i][1], xj=ring[j][0], yj=ring[j][1];
+    if (((yi>y)!==(yj>y)) && (x < (xj-xi)*(y-yi)/(yj-yi)+xi)) ins=!ins; } return ins; }
+function inGeom(pt, g){ const polys = g.type === 'Polygon' ? [g.coordinates] : g.coordinates;
+  return polys.some(poly => inRing(pt, poly[0]) && !poly.slice(1).some(h => inRing(pt, h))); }
+function placeAt(latlng){
+  const f = BUNDLE.kec.features.find(f => inGeom([latlng.lng, latlng.lat], f.geometry));
+  if (!f) { hintEl && (hintEl.querySelector('span').textContent = 'Di luar Tulang Bawang. Klik di dalam batas kecamatan'); return; }
+  stopPlacing();
+  state.draft = {lat:+latlng.lat.toFixed(6), lng:+latlng.lng.toFixed(6), kec:f.properties.nama};
+  putDraftMarker(latlng);
+  renderPanel(); renderChip();
+  if (isNarrow()) document.getElementById('panel').scrollIntoView({behavior:'smooth', block:'start'});
+}
+function kecAt(lat, lng){ const f = BUNDLE.kec.features.find(f => inGeom([lng, lat], f.geometry)); return f ? f.properties.nama : null; }
+function putDraftMarker(latlng){
+  if (draftMarker) map.removeLayer(draftMarker);
+  draftMarker = L.marker(latlng, {draggable:true, autoPan:true, title:'Geser untuk memindahkan lokasi',
+    icon: L.divIcon({className:'draft-pin', iconSize:[22,22], iconAnchor:[11,11], html:'<span></span>'})}).addTo(map);
+  draftMarker.on('dragend', () => { const ll = draftMarker.getLatLng(); setDraftLocation(ll.lat, ll.lng, 'drag'); });
+}
+// Update the draft's location from a drag or typed coordinates; keeps the rest of the form intact.
+function setDraftLocation(lat, lng, source){
+  const d = state.draft; if (!d) return;
+  const q = id => document.getElementById(id);
+  const msg = q('n-loc');
+  if (!isFinite(lat) || !isFinite(lng) || lat < -90 || lat > 90 || lng < -180 || lng > 180){ msg.textContent = 'Koordinat tidak valid. Contoh: -4.4123, 105.6789'; msg.dataset.bad = '1'; d.valid = false; return; }
+  const kec = kecAt(lat, lng);
+  d.lat = +lat.toFixed(6); d.lng = +lng.toFixed(6);
+  if (source !== 'input'){ q('n-lat').value = d.lat; q('n-lng').value = d.lng; }
+  if (source !== 'drag') { draftMarker ? draftMarker.setLatLng([d.lat, d.lng]) : putDraftMarker([d.lat, d.lng]); }
+  if (!kec){ msg.textContent = 'Titik ini di luar Kabupaten Tulang Bawang.'; msg.dataset.bad = '1'; d.valid = false; return; }
+  d.valid = true; msg.dataset.bad = ''; msg.textContent = 'Kec. ' + kec;
+  if (kec !== d.kec){
+    d.kec = kec;
+    q('n-kampung').innerHTML = (BUNDLE.kampung[kec] || []).map(k => `<option>${esc(k)}</option>`).join('');
+  }
+}
+function formHtml(){
+  const d = state.draft, kps = BUNDLE.kampung[d.kec] || [];
+  return `<div><div class="eyebrow">Kasus baru</div><h2 class="scope">Catat konflik agraria</h2>
+    <p class="hint" style="margin-top:4px">Geser pin di peta, atau ketik koordinatnya. Bisa juga tempel "lat, lng" dari Google Maps ke kolom Latitude.</p></div>
+  <form class="add" id="addform" novalidate>
+    <label>Latitude<input id="n-lat" inputmode="decimal" autocomplete="off" value="${d.lat}"></label>
+    <label>Longitude<input id="n-lng" inputmode="decimal" autocomplete="off" value="${d.lng}"></label>
+    <p class="hint full" id="n-loc">Kec. ${esc(d.kec)}</p>
+    <label class="full">Kampung<select id="n-kampung">${kps.map(k => `<option>${esc(k)}</option>`).join('')}</select></label>
+    <label class="full">Ringkasan konflik<input id="n-judul" maxlength="120" placeholder="mis. Klaim lahan kebun warga di dalam HGU"></label>
+    <label>Jenis<select id="n-jenis">${JENIS.map(j => `<option>${j}</option>`).join('')}</select></label>
+    <label>Status<select id="n-status">${STATUS.map(s => `<option>${s.k}</option>`).join('')}</select></label>
+    <label class="full">Pihak lawan<input id="n-pihak" maxlength="80" placeholder="mis. Perusahaan perkebunan"></label>
+    <label>Luas (ha)<input id="n-luas" type="number" min="0" step="1" inputmode="numeric"></label>
+    <label>KK terdampak<input id="n-kk" type="number" min="0" step="1" inputmode="numeric"></label>
+    <label>Tahun mulai<input id="n-tahun" type="number" min="1960" max="2026" value="2026" inputmode="numeric"></label>
+    <p class="err" id="n-err" hidden></p>
+    <div class="actions full"><button class="btn primary" type="submit">Simpan kasus</button><button class="btn" type="button" id="n-cancel">Batal</button></div>
+  </form>`;
+}
+function bindForm(){
+  const q = id => document.getElementById(id);
+  const onCoord = () => {
+    let la = q('n-lat').value.trim(), lo = q('n-lng').value.trim();
+    // "-4.41, 105.67" pasted into one field (Google Maps style, dot decimals) → split into both fields
+    const pair = la.match(/^(-?\d+(?:\.\d+)?)\s*[,;\s]\s*(-?\d+(?:\.\d+)?)$/);
+    if (pair) { la = pair[1]; lo = pair[2]; q('n-lat').value = la; q('n-lng').value = lo; }
+    setDraftLocation(parseFloat(la.replace(',', '.')), parseFloat(lo.replace(',', '.')), 'input');
+  };
+  q('n-lat').addEventListener('input', onCoord); q('n-lng').addEventListener('input', onCoord);
+  q('n-lat').addEventListener('change', () => { if (state.draft && state.draft.valid !== false) map.panTo([state.draft.lat, state.draft.lng]); });
+  q('n-lng').addEventListener('change', () => { if (state.draft && state.draft.valid !== false) map.panTo([state.draft.lat, state.draft.lng]); });
+  q('n-cancel').onclick = () => { state.draft = null; if (draftMarker) { map.removeLayer(draftMarker); draftMarker = null; } renderPanel(); };
+  q('addform').addEventListener('submit', e => {
+    e.preventDefault();
+    const judul = q('n-judul').value.trim(), pihak = q('n-pihak').value.trim();
+    const luas = Math.round(+q('n-luas').value), kk = Math.round(+q('n-kk').value), tahun = Math.round(+q('n-tahun').value);
+    const err = q('n-err');
+    if (!judul || !pihak) { err.textContent = 'Isi ringkasan konflik dan pihak lawan.'; err.hidden = false; return; }
+    if (!(tahun >= 1960 && tahun <= 2026)) { err.textContent = 'Tahun mulai harus antara 1960 dan 2026.'; err.hidden = false; return; }
+    const d = state.draft;
+    if (d.valid === false) { err.textContent = 'Perbaiki lokasi dulu: koordinat harus berada di dalam Tulang Bawang.'; err.hidden = false; return; }
+    const local = loadLocal();
+    const c = {id:`KA-${tahun}-L${String(local.length+1).padStart(2,'0')}`, kec:d.kec, kampung:q('n-kampung').value, jenis:q('n-jenis').value,
+      judul, pihak, luas: luas||0, kk: kk||0, status:q('n-status').value, tahun, lat:d.lat, lng:d.lng};
+    local.push(c); const ok = saveLocal(local);
+    state.cases.push({...c, local:true});
+    state.draft = null; if (draftMarker) { map.removeLayer(draftMarker); draftMarker = null; }
+    state.level = 'kec'; state.kec = c.kec; state.caseId = c.id;
+    refresh(); focusCase(c.id);
+    if (!ok) { const p = document.getElementById('panel'); p.insertAdjacentHTML('afterbegin', '<p class="hint">Peramban ini tidak mengizinkan penyimpanan, jadi kasus akan hilang saat halaman ditutup.</p>'); }
+  });
+  q('n-judul').focus();
+}
+
+/* ---------- legend control ---------- */
+const key = L.control({position:'bottomleft'});
+key.onAdd = () => { const d = L.DomUtil.create('div','scale-key'); d.id = 'scale-key'; return d; };
+key.addTo(map);
+function renderKey(){
+  const counts = countsByKec(filtered()), max = Math.max(1, ...Object.values(counts));
+  document.getElementById('scale-key').innerHTML = `Kasus per kecamatan<div class="ramp">${['--r-empty','--r0','--r1','--r2','--r3','--r4'].map(v => `<i style="background:var(${v})"></i>`).join('')}</div><div class="ticks"><span>0</span><span>${max}</span></div>`;
+}
+
+function refresh(){ renderCrumbs(); drawKec(); renderPanel(); renderKey(); renderChip(); syncZoomClass(); }
+map.fitBounds(tbBounds, {padding:[24,24]});
+refresh();
+function fitInitial(){ map.invalidateSize(); if (state.level === 'kab' && !state.kec) map.fitBounds(tbBounds, {padding:[24,24]}); }
+requestAnimationFrame(fitInitial);
+window.addEventListener('load', fitInitial, {once:true});
+if (window.ResizeObserver){ let first = true; new ResizeObserver(() => { if (first) { first = false; fitInitial(); } else map.invalidateSize(); }).observe(document.getElementById('map')); }
+const mq = window.matchMedia('(prefers-color-scheme: dark)');
+mq.addEventListener && mq.addEventListener('change', () => { provLayer.setStyle(f => ({color: css('--land-line'), weight:1, fillColor: css('--land'), fillOpacity: f.properties.nama === 'Tulang Bawang' ? 0 : 1})); drawKec(); });
+new MutationObserver(() => { provLayer.setStyle(f => ({color: css('--land-line'), weight:1, fillColor: css('--land'), fillOpacity: f.properties.nama === 'Tulang Bawang' ? 0 : 1})); drawKec(); })
+  .observe(document.documentElement, {attributes:true, attributeFilter:['data-theme']});
+</script>

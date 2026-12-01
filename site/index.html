@@ -1,0 +1,1270 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Sistem informasi geografis konflik agraria Kabupaten Tulang Bawang, Lampung (purwarupa).">
+<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Peta Konflik Agraria Tulang Bawang</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Public+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Leaflet 1.9.4 (BSD-2) */
+/* required styles */
+
+.leaflet-pane,
+.leaflet-tile,
+.leaflet-marker-icon,
+.leaflet-marker-shadow,
+.leaflet-tile-container,
+.leaflet-pane > svg,
+.leaflet-pane > canvas,
+.leaflet-zoom-box,
+.leaflet-image-layer,
+.leaflet-layer {
+	position: absolute;
+	left: 0;
+	top: 0;
+	}
+.leaflet-container {
+	overflow: hidden;
+	}
+.leaflet-tile,
+.leaflet-marker-icon,
+.leaflet-marker-shadow {
+	-webkit-user-select: none;
+	   -moz-user-select: none;
+	        user-select: none;
+	  -webkit-user-drag: none;
+	}
+/* Prevents IE11 from highlighting tiles in blue */
+.leaflet-tile::selection {
+	background: transparent;
+}
+/* Safari renders non-retina tile on retina better with this, but Chrome is worse */
+.leaflet-safari .leaflet-tile {
+	image-rendering: -webkit-optimize-contrast;
+	}
+/* hack that prevents hw layers "stretching" when loading new tiles */
+.leaflet-safari .leaflet-tile-container {
+	width: 1600px;
+	height: 1600px;
+	-webkit-transform-origin: 0 0;
+	}
+.leaflet-marker-icon,
+.leaflet-marker-shadow {
+	display: block;
+	}
+/* .leaflet-container svg: reset svg max-width decleration shipped in Joomla! (joomla.org) 3.x */
+/* .leaflet-container img: map is broken in FF if you have max-width: 100% on tiles */
+.leaflet-container .leaflet-overlay-pane svg {
+	max-width: none !important;
+	max-height: none !important;
+	}
+.leaflet-container .leaflet-marker-pane img,
+.leaflet-container .leaflet-shadow-pane img,
+.leaflet-container .leaflet-tile-pane img,
+.leaflet-container img.leaflet-image-layer,
+.leaflet-container .leaflet-tile {
+	max-width: none !important;
+	max-height: none !important;
+	width: auto;
+	padding: 0;
+	}
+
+.leaflet-container img.leaflet-tile {
+	/* See: https://bugs.chromium.org/p/chromium/issues/detail?id=600120 */
+	mix-blend-mode: plus-lighter;
+}
+
+.leaflet-container.leaflet-touch-zoom {
+	-ms-touch-action: pan-x pan-y;
+	touch-action: pan-x pan-y;
+	}
+.leaflet-container.leaflet-touch-drag {
+	-ms-touch-action: pinch-zoom;
+	/* Fallback for FF which doesn't support pinch-zoom */
+	touch-action: none;
+	touch-action: pinch-zoom;
+}
+.leaflet-container.leaflet-touch-drag.leaflet-touch-zoom {
+	-ms-touch-action: none;
+	touch-action: none;
+}
+.leaflet-container {
+	-webkit-tap-highlight-color: transparent;
+}
+.leaflet-container a {
+	-webkit-tap-highlight-color: rgba(51, 181, 229, 0.4);
+}
+.leaflet-tile {
+	filter: inherit;
+	visibility: hidden;
+	}
+.leaflet-tile-loaded {
+	visibility: inherit;
+	}
+.leaflet-zoom-box {
+	width: 0;
+	height: 0;
+	-moz-box-sizing: border-box;
+	     box-sizing: border-box;
+	z-index: 800;
+	}
+/* workaround for https://bugzilla.mozilla.org/show_bug.cgi?id=888319 */
+.leaflet-overlay-pane svg {
+	-moz-user-select: none;
+	}
+
+.leaflet-pane         { z-index: 400; }
+
+.leaflet-tile-pane    { z-index: 200; }
+.leaflet-overlay-pane { z-index: 400; }
+.leaflet-shadow-pane  { z-index: 500; }
+.leaflet-marker-pane  { z-index: 600; }
+.leaflet-tooltip-pane   { z-index: 650; }
+.leaflet-popup-pane   { z-index: 700; }
+
+.leaflet-map-pane canvas { z-index: 100; }
+.leaflet-map-pane svg    { z-index: 200; }
+
+.leaflet-vml-shape {
+	width: 1px;
+	height: 1px;
+	}
+.lvml {
+	behavior: url(#default#VML);
+	display: inline-block;
+	position: absolute;
+	}
+
+
+/* control positioning */
+
+.leaflet-control {
+	position: relative;
+	z-index: 800;
+	pointer-events: visiblePainted; /* IE 9-10 doesn't have auto */
+	pointer-events: auto;
+	}
+.leaflet-top,
+.leaflet-bottom {
+	position: absolute;
+	z-index: 1000;
+	pointer-events: none;
+	}
+.leaflet-top {
+	top: 0;
+	}
+.leaflet-right {
+	right: 0;
+	}
+.leaflet-bottom {
+	bottom: 0;
+	}
+.leaflet-left {
+	left: 0;
+	}
+.leaflet-control {
+	float: left;
+	clear: both;
+	}
+.leaflet-right .leaflet-control {
+	float: right;
+	}
+.leaflet-top .leaflet-control {
+	margin-top: 10px;
+	}
+.leaflet-bottom .leaflet-control {
+	margin-bottom: 10px;
+	}
+.leaflet-left .leaflet-control {
+	margin-left: 10px;
+	}
+.leaflet-right .leaflet-control {
+	margin-right: 10px;
+	}
+
+
+/* zoom and fade animations */
+
+.leaflet-fade-anim .leaflet-popup {
+	opacity: 0;
+	-webkit-transition: opacity 0.2s linear;
+	   -moz-transition: opacity 0.2s linear;
+	        transition: opacity 0.2s linear;
+	}
+.leaflet-fade-anim .leaflet-map-pane .leaflet-popup {
+	opacity: 1;
+	}
+.leaflet-zoom-animated {
+	-webkit-transform-origin: 0 0;
+	    -ms-transform-origin: 0 0;
+	        transform-origin: 0 0;
+	}
+svg.leaflet-zoom-animated {
+	will-change: transform;
+}
+
+.leaflet-zoom-anim .leaflet-zoom-animated {
+	-webkit-transition: -webkit-transform 0.25s cubic-bezier(0,0,0.25,1);
+	   -moz-transition:    -moz-transform 0.25s cubic-bezier(0,0,0.25,1);
+	        transition:         transform 0.25s cubic-bezier(0,0,0.25,1);
+	}
+.leaflet-zoom-anim .leaflet-tile,
+.leaflet-pan-anim .leaflet-tile {
+	-webkit-transition: none;
+	   -moz-transition: none;
+	        transition: none;
+	}
+
+.leaflet-zoom-anim .leaflet-zoom-hide {
+	visibility: hidden;
+	}
+
+
+/* cursors */
+
+.leaflet-interactive {
+	cursor: pointer;
+	}
+.leaflet-grab {
+	cursor: -webkit-grab;
+	cursor:    -moz-grab;
+	cursor:         grab;
+	}
+.leaflet-crosshair,
+.leaflet-crosshair .leaflet-interactive {
+	cursor: crosshair;
+	}
+.leaflet-popup-pane,
+.leaflet-control {
+	cursor: auto;
+	}
+.leaflet-dragging .leaflet-grab,
+.leaflet-dragging .leaflet-grab .leaflet-interactive,
+.leaflet-dragging .leaflet-marker-draggable {
+	cursor: move;
+	cursor: -webkit-grabbing;
+	cursor:    -moz-grabbing;
+	cursor:         grabbing;
+	}
+
+/* marker & overlays interactivity */
+.leaflet-marker-icon,
+.leaflet-marker-shadow,
+.leaflet-image-layer,
+.leaflet-pane > svg path,
+.leaflet-tile-container {
+	pointer-events: none;
+	}
+
+.leaflet-marker-icon.leaflet-interactive,
+.leaflet-image-layer.leaflet-interactive,
+.leaflet-pane > svg path.leaflet-interactive,
+svg.leaflet-image-layer.leaflet-interactive path {
+	pointer-events: visiblePainted; /* IE 9-10 doesn't have auto */
+	pointer-events: auto;
+	}
+
+/* visual tweaks */
+
+.leaflet-container {
+	background: #ddd;
+	outline-offset: 1px;
+	}
+.leaflet-container a {
+	color: #0078A8;
+	}
+.leaflet-zoom-box {
+	border: 2px dotted #38f;
+	background: rgba(255,255,255,0.5);
+	}
+
+
+/* general typography */
+.leaflet-container {
+	font-family: "Helvetica Neue", Arial, Helvetica, sans-serif;
+	font-size: 12px;
+	font-size: 0.75rem;
+	line-height: 1.5;
+	}
+
+
+/* general toolbar styles */
+
+.leaflet-bar {
+	box-shadow: 0 1px 5px rgba(0,0,0,0.65);
+	border-radius: 4px;
+	}
+.leaflet-bar a {
+	background-color: #fff;
+	border-bottom: 1px solid #ccc;
+	width: 26px;
+	height: 26px;
+	line-height: 26px;
+	display: block;
+	text-align: center;
+	text-decoration: none;
+	color: black;
+	}
+.leaflet-bar a,
+.leaflet-control-layers-toggle {
+	background-position: 50% 50%;
+	background-repeat: no-repeat;
+	display: block;
+	}
+.leaflet-bar a:hover,
+.leaflet-bar a:focus {
+	background-color: #f4f4f4;
+	}
+.leaflet-bar a:first-child {
+	border-top-left-radius: 4px;
+	border-top-right-radius: 4px;
+	}
+.leaflet-bar a:last-child {
+	border-bottom-left-radius: 4px;
+	border-bottom-right-radius: 4px;
+	border-bottom: none;
+	}
+.leaflet-bar a.leaflet-disabled {
+	cursor: default;
+	background-color: #f4f4f4;
+	color: #bbb;
+	}
+
+.leaflet-touch .leaflet-bar a {
+	width: 30px;
+	height: 30px;
+	line-height: 30px;
+	}
+.leaflet-touch .leaflet-bar a:first-child {
+	border-top-left-radius: 2px;
+	border-top-right-radius: 2px;
+	}
+.leaflet-touch .leaflet-bar a:last-child {
+	border-bottom-left-radius: 2px;
+	border-bottom-right-radius: 2px;
+	}
+
+/* zoom control */
+
+.leaflet-control-zoom-in,
+.leaflet-control-zoom-out {
+	font: bold 18px 'Lucida Console', Monaco, monospace;
+	text-indent: 1px;
+	}
+
+.leaflet-touch .leaflet-control-zoom-in, .leaflet-touch .leaflet-control-zoom-out  {
+	font-size: 22px;
+	}
+
+
+/* layers control */
+
+.leaflet-control-layers {
+	box-shadow: 0 1px 5px rgba(0,0,0,0.4);
+	background: #fff;
+	border-radius: 5px;
+	}
+.leaflet-control-layers-toggle {
+	background-image: none;
+	width: 36px;
+	height: 36px;
+	}
+.leaflet-retina .leaflet-control-layers-toggle {
+	background-image: none;
+	background-size: 26px 26px;
+	}
+.leaflet-touch .leaflet-control-layers-toggle {
+	width: 44px;
+	height: 44px;
+	}
+.leaflet-control-layers .leaflet-control-layers-list,
+.leaflet-control-layers-expanded .leaflet-control-layers-toggle {
+	display: none;
+	}
+.leaflet-control-layers-expanded .leaflet-control-layers-list {
+	display: block;
+	position: relative;
+	}
+.leaflet-control-layers-expanded {
+	padding: 6px 10px 6px 6px;
+	color: #333;
+	background: #fff;
+	}
+.leaflet-control-layers-scrollbar {
+	overflow-y: scroll;
+	overflow-x: hidden;
+	padding-right: 5px;
+	}
+.leaflet-control-layers-selector {
+	margin-top: 2px;
+	position: relative;
+	top: 1px;
+	}
+.leaflet-control-layers label {
+	display: block;
+	font-size: 13px;
+	font-size: 1.08333em;
+	}
+.leaflet-control-layers-separator {
+	height: 0;
+	border-top: 1px solid #ddd;
+	margin: 5px -10px 5px -6px;
+	}
+
+/* Default icon URLs */
+.leaflet-default-icon-path { /* used only in path-guessing heuristic, see L.Icon.Default */
+	background-image: none;
+	}
+
+
+/* attribution and scale controls */
+
+.leaflet-container .leaflet-control-attribution {
+	background: #fff;
+	background: rgba(255, 255, 255, 0.8);
+	margin: 0;
+	}
+.leaflet-control-attribution,
+.leaflet-control-scale-line {
+	padding: 0 5px;
+	color: #333;
+	line-height: 1.4;
+	}
+.leaflet-control-attribution a {
+	text-decoration: none;
+	}
+.leaflet-control-attribution a:hover,
+.leaflet-control-attribution a:focus {
+	text-decoration: underline;
+	}
+.leaflet-attribution-flag {
+	display: inline !important;
+	vertical-align: baseline !important;
+	width: 1em;
+	height: 0.6669em;
+	}
+.leaflet-left .leaflet-control-scale {
+	margin-left: 5px;
+	}
+.leaflet-bottom .leaflet-control-scale {
+	margin-bottom: 5px;
+	}
+.leaflet-control-scale-line {
+	border: 2px solid #777;
+	border-top: none;
+	line-height: 1.1;
+	padding: 2px 5px 1px;
+	white-space: nowrap;
+	-moz-box-sizing: border-box;
+	     box-sizing: border-box;
+	background: rgba(255, 255, 255, 0.8);
+	text-shadow: 1px 1px #fff;
+	}
+.leaflet-control-scale-line:not(:first-child) {
+	border-top: 2px solid #777;
+	border-bottom: none;
+	margin-top: -2px;
+	}
+.leaflet-control-scale-line:not(:first-child):not(:last-child) {
+	border-bottom: 2px solid #777;
+	}
+
+.leaflet-touch .leaflet-control-attribution,
+.leaflet-touch .leaflet-control-layers,
+.leaflet-touch .leaflet-bar {
+	box-shadow: none;
+	}
+.leaflet-touch .leaflet-control-layers,
+.leaflet-touch .leaflet-bar {
+	border: 2px solid rgba(0,0,0,0.2);
+	background-clip: padding-box;
+	}
+
+
+/* popup */
+
+.leaflet-popup {
+	position: absolute;
+	text-align: center;
+	margin-bottom: 20px;
+	}
+.leaflet-popup-content-wrapper {
+	padding: 1px;
+	text-align: left;
+	border-radius: 12px;
+	}
+.leaflet-popup-content {
+	margin: 13px 24px 13px 20px;
+	line-height: 1.3;
+	font-size: 13px;
+	font-size: 1.08333em;
+	min-height: 1px;
+	}
+.leaflet-popup-content p {
+	margin: 17px 0;
+	margin: 1.3em 0;
+	}
+.leaflet-popup-tip-container {
+	width: 40px;
+	height: 20px;
+	position: absolute;
+	left: 50%;
+	margin-top: -1px;
+	margin-left: -20px;
+	overflow: hidden;
+	pointer-events: none;
+	}
+.leaflet-popup-tip {
+	width: 17px;
+	height: 17px;
+	padding: 1px;
+
+	margin: -10px auto 0;
+	pointer-events: auto;
+
+	-webkit-transform: rotate(45deg);
+	   -moz-transform: rotate(45deg);
+	    -ms-transform: rotate(45deg);
+	        transform: rotate(45deg);
+	}
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+	background: white;
+	color: #333;
+	box-shadow: 0 3px 14px rgba(0,0,0,0.4);
+	}
+.leaflet-container a.leaflet-popup-close-button {
+	position: absolute;
+	top: 0;
+	right: 0;
+	border: none;
+	text-align: center;
+	width: 24px;
+	height: 24px;
+	font: 16px/24px Tahoma, Verdana, sans-serif;
+	color: #757575;
+	text-decoration: none;
+	background: transparent;
+	}
+.leaflet-container a.leaflet-popup-close-button:hover,
+.leaflet-container a.leaflet-popup-close-button:focus {
+	color: #585858;
+	}
+.leaflet-popup-scrolled {
+	overflow: auto;
+	}
+
+.leaflet-oldie .leaflet-popup-content-wrapper {
+	-ms-zoom: 1;
+	}
+.leaflet-oldie .leaflet-popup-tip {
+	width: 24px;
+	margin: 0 auto;
+
+	-ms-filter: "progid:DXImageTransform.Microsoft.Matrix(M11=0.70710678, M12=0.70710678, M21=-0.70710678, M22=0.70710678)";
+	filter: progid:DXImageTransform.Microsoft.Matrix(M11=0.70710678, M12=0.70710678, M21=-0.70710678, M22=0.70710678);
+	}
+
+.leaflet-oldie .leaflet-control-zoom,
+.leaflet-oldie .leaflet-control-layers,
+.leaflet-oldie .leaflet-popup-content-wrapper,
+.leaflet-oldie .leaflet-popup-tip {
+	border: 1px solid #999;
+	}
+
+
+/* div icon */
+
+.leaflet-div-icon {
+	background: #fff;
+	border: 1px solid #666;
+	}
+
+
+/* Tooltip */
+/* Base styles for the element that has a tooltip */
+.leaflet-tooltip {
+	position: absolute;
+	padding: 6px;
+	background-color: #fff;
+	border: 1px solid #fff;
+	border-radius: 3px;
+	color: #222;
+	white-space: nowrap;
+	-webkit-user-select: none;
+	-moz-user-select: none;
+	-ms-user-select: none;
+	user-select: none;
+	pointer-events: none;
+	box-shadow: 0 1px 3px rgba(0,0,0,0.4);
+	}
+.leaflet-tooltip.leaflet-interactive {
+	cursor: pointer;
+	pointer-events: auto;
+	}
+.leaflet-tooltip-top:before,
+.leaflet-tooltip-bottom:before,
+.leaflet-tooltip-left:before,
+.leaflet-tooltip-right:before {
+	position: absolute;
+	pointer-events: none;
+	border: 6px solid transparent;
+	background: transparent;
+	content: "";
+	}
+
+/* Directions */
+
+.leaflet-tooltip-bottom {
+	margin-top: 6px;
+}
+.leaflet-tooltip-top {
+	margin-top: -6px;
+}
+.leaflet-tooltip-bottom:before,
+.leaflet-tooltip-top:before {
+	left: 50%;
+	margin-left: -6px;
+	}
+.leaflet-tooltip-top:before {
+	bottom: 0;
+	margin-bottom: -12px;
+	border-top-color: #fff;
+	}
+.leaflet-tooltip-bottom:before {
+	top: 0;
+	margin-top: -12px;
+	margin-left: -6px;
+	border-bottom-color: #fff;
+	}
+.leaflet-tooltip-left {
+	margin-left: -6px;
+}
+.leaflet-tooltip-right {
+	margin-left: 6px;
+}
+.leaflet-tooltip-left:before,
+.leaflet-tooltip-right:before {
+	top: 50%;
+	margin-top: -6px;
+	}
+.leaflet-tooltip-left:before {
+	right: 0;
+	margin-right: -12px;
+	border-left-color: #fff;
+	}
+.leaflet-tooltip-right:before {
+	left: 0;
+	margin-left: -12px;
+	border-right-color: #fff;
+	}
+
+/* Printing */
+
+@media print {
+	/* Prevent printers from removing background-images of controls. */
+	.leaflet-control {
+		-webkit-print-color-adjust: exact;
+		print-color-adjust: exact;
+		}
+	}
+
+.leaflet-control-layers{background:var(--surface);color:var(--ink);border:1px solid var(--line)!important;font-size:12px}.leaflet-control-layers-expanded{padding:6px 10px}
+</style>
+<style>
+/* Layout: full-height app — header strip, map on the left, case ledger on the right; stacks map-over-ledger on phones */
+:root{
+  --bg:#eef1ec; --surface:#fbfcfa; --ink:#1c2420; --muted:#5b6861; --line:#d4dbd5;
+  --sea:#d9e4e6; --land:#e4e9e1; --land-line:#b9c4bb; --accent:#1f5b4b; --accent-ink:#ffffff;
+  --r0:#f2e5c9; --r1:#e8c88f; --r2:#d89c55; --r3:#b9692f; --r4:#87391b; --r-empty:#f4f6f2;
+  --st-lapor:#5d6f86; --st-verif:#6b5aa6; --st-mediasi:#b7801a; --st-hukum:#b23a2a; --st-selesai:#2f7d4f;
+  --warn-bg:#fbf0d9; --warn-ink:#6d4a07;
+  --f-display:"Archivo","Arial Narrow",system-ui,sans-serif;
+  --f-body:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#111715; --surface:#182019; --ink:#e3eae5; --muted:#93a29a; --line:#2b3631;
+  --sea:#0d1416; --land:#1c2420; --land-line:#334039; --accent:#6cc3a5; --accent-ink:#0d1714;
+  --r0:#3a3324; --r1:#6b5530; --r2:#9a6a33; --r3:#c47b3b; --r4:#ee9a5a; --r-empty:#1f2823;
+  --st-lapor:#8ea0b8; --st-verif:#a593e0; --st-mediasi:#e0a63c; --st-hukum:#ec6b58; --st-selesai:#5cc489;
+  --warn-bg:#3a2e14; --warn-ink:#f1d491; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#111715; --surface:#182019; --ink:#e3eae5; --muted:#93a29a; --line:#2b3631;
+  --sea:#0d1416; --land:#1c2420; --land-line:#334039; --accent:#6cc3a5; --accent-ink:#0d1714;
+  --r0:#3a3324; --r1:#6b5530; --r2:#9a6a33; --r3:#c47b3b; --r4:#ee9a5a; --r-empty:#1f2823;
+  --st-lapor:#8ea0b8; --st-verif:#a593e0; --st-mediasi:#e0a63c; --st-hukum:#ec6b58; --st-selesai:#5cc489;
+  --warn-bg:#3a2e14; --warn-ink:#f1d491; color-scheme:dark}
+
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:14px;line-height:1.45}
+*{box-sizing:border-box}
+button,select,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.app{height:100%;display:grid;grid-template-rows:auto 1fr auto}
+header.top{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding-block:10px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  border-bottom:1px solid var(--line);background:var(--surface)}
+.brand{display:flex;flex-direction:column;min-width:0}
+.brand h1{margin:0;font-family:var(--f-display);font-weight:800;font-size:18px;letter-spacing:-.01em;text-wrap:balance}
+.brand small{color:var(--muted);font-size:12px}
+.crumbs{display:flex;align-items:center;gap:6px;font-size:13px;flex-wrap:wrap}
+.crumbs button{background:none;border:0;padding:2px 4px;border-radius:4px;color:var(--accent);cursor:pointer;font-weight:600}
+.crumbs button[aria-current="true"]{color:var(--ink);cursor:default}
+.crumbs span.sep{color:var(--muted)}
+.demo{margin-left:auto;background:var(--warn-bg);color:var(--warn-ink);font-size:12px;padding:4px 10px;border-radius:999px;font-weight:600}
+
+.main{display:grid;grid-template-columns:minmax(0,1fr) 400px;min-height:0}
+#map{min-height:0;background:var(--sea);font-family:var(--f-body)}
+#map.placing{cursor:crosshair}
+aside{min-height:0;overflow:auto;border-left:1px solid var(--line);background:var(--surface);
+  padding:16px max(16px,env(safe-area-inset-right,0px)) 24px 16px;display:flex;flex-direction:column;gap:18px}
+@media (max-width:860px){
+  .app{height:auto}
+  .main{grid-template-columns:1fr}
+  #map{height:62vh;min-height:360px}
+  aside{border-left:0;border-top:1px solid var(--line);padding-left:max(16px,env(safe-area-inset-left,0px))}
+  .demo{margin-left:0}
+}
+
+.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:600}
+h2.scope{margin:2px 0 0;font-family:var(--f-display);font-size:24px;font-weight:700;line-height:1.15;text-wrap:balance}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.kpi{background:var(--surface);padding:10px 12px}
+.kpi b{display:block;font-family:var(--f-mono);font-size:20px;font-weight:500;font-variant-numeric:tabular-nums}
+.kpi span{font-size:12px;color:var(--muted)}
+
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.filters select{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:6px 8px;font-size:13px;min-width:0;flex:1 1 110px}
+
+.status-bar{display:flex;height:10px;border-radius:5px;overflow:hidden;background:var(--line)}
+.status-bar i{display:block;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;color:var(--muted);margin-top:8px}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.dot{width:9px;height:9px;border-radius:50%;display:inline-block;flex:none}
+
+.rank{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.rank li button{width:100%;display:grid;grid-template-columns:minmax(0,1fr) 110px 28px;align-items:center;gap:10px;
+  background:none;border:0;border-bottom:1px solid var(--line);padding:7px 2px;text-align:left;cursor:pointer}
+.rank li button:hover{background:var(--bg)}
+.rank .bar{height:6px;border-radius:3px;background:var(--line);overflow:hidden}
+.rank .bar i{display:block;height:100%;background:var(--r3)}
+.rank .n{font-family:var(--f-mono);text-align:right;font-variant-numeric:tabular-nums}
+.rank .zero{color:var(--muted)}
+
+.kampung{border-top:1px solid var(--line);padding-top:10px}
+.kampung h3{margin:0 0 6px;font-size:13px;font-weight:600;display:flex;justify-content:space-between;gap:8px}
+.kampung h3 span{font-family:var(--f-mono);color:var(--muted);font-weight:400}
+.case{width:100%;text-align:left;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:8px 10px;margin-bottom:6px;cursor:pointer;display:grid;gap:3px}
+.case:hover,.case[aria-pressed="true"]{border-color:var(--accent)}
+.case .row{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.case .id{font-family:var(--f-mono);font-size:11px;color:var(--muted)}
+.case .t{font-weight:600;font-size:13px}
+.case .meta{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.pill{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:600;white-space:nowrap}
+.local{font-size:10px;font-weight:600;color:var(--accent);border:1px solid currentColor;border-radius:4px;padding:0 4px;margin-left:6px}
+
+.btn{border:1px solid var(--line);background:var(--surface);border-radius:6px;padding:8px 12px;cursor:pointer;font-weight:600;font-size:13px}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn:hover{filter:brightness(1.05)}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.hint{font-size:12px;color:var(--muted);margin:0}
+.note{font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px;margin:0}
+.note a{color:var(--accent)}
+
+form.add{display:grid;grid-template-columns:1fr 1fr;gap:10px;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px}
+form.add label{display:grid;gap:4px;font-size:12px;color:var(--muted);min-width:0}
+form.add .full{grid-column:1/-1}
+form.add input,form.add select{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:7px 8px;font-size:16px;color:var(--ink);min-width:0;width:100%}
+form.add .err{grid-column:1/-1;color:var(--st-hukum);font-size:12px;margin:0}
+
+/* Map furniture */
+.leaflet-container{background:var(--sea);font:inherit}
+.leaflet-control-attribution{background:color-mix(in srgb,var(--surface) 85%,transparent)!important;color:var(--muted)}
+.leaflet-control-attribution a{color:var(--accent)}
+.leaflet-bar a{background:var(--surface);color:var(--ink);border-bottom-color:var(--line)}
+.leaflet-bar a:hover{background:var(--bg)}
+.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:var(--surface);color:var(--ink);box-shadow:0 4px 18px rgba(0,0,0,.22)}
+.leaflet-popup-content{margin:12px 14px;font-size:13px;line-height:1.45}
+.leaflet-container a.leaflet-popup-close-button{color:var(--muted)}
+.pop h4{margin:2px 0 6px;font-size:14px;font-family:var(--f-display)}
+.pop dl{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;margin:6px 0 0;font-size:12px}
+.pop dt{color:var(--muted)} .pop dd{margin:0;font-variant-numeric:tabular-nums}
+.kec-label{background:none;border:0}
+.kec-label div{transform:translate(-50%,-50%);display:inline-flex;flex-direction:column;align-items:center;pointer-events:none;white-space:nowrap}
+.kec-label b,.kec-label em{pointer-events:auto;cursor:pointer}
+.kec-label b:hover,.kec-label:focus-visible b{background:var(--r4);color:#fff;border-color:var(--r4)}
+.plist{list-style:none;margin:0;padding:0;max-height:220px;overflow:auto;display:grid;gap:2px}
+.plist button{display:flex;gap:8px;align-items:flex-start;width:100%;text-align:left;background:none;border:0;padding:6px 4px;border-radius:4px;cursor:pointer;color:var(--ink)}
+.plist button:hover{background:var(--bg)}
+.plist .dot{margin-top:5px}
+.plist b{display:block;font-size:12.5px;font-weight:600}
+.plist small{color:var(--muted);font-size:11px}
+.app footer{display:flex;flex-wrap:wrap;gap:4px 12px;justify-content:space-between;align-items:center;font-size:11.5px;color:var(--muted);background:var(--surface);border-top:1px solid var(--line);padding-block:6px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.app footer .ver{font-family:var(--f-mono);color:var(--ink)}
+.kec-label b{font-family:var(--f-mono);font-weight:500;background:var(--surface);color:var(--ink);border:1.5px solid var(--r4);border-radius:999px;padding:0 7px;font-size:12px;line-height:20px;min-width:22px;text-align:center}
+.kec-label b.z{border-color:var(--land-line);color:var(--muted)}
+.kec-label em{font-style:normal;font-size:11px;font-weight:600;color:var(--ink);text-shadow:0 0 3px var(--surface),0 0 3px var(--surface),0 0 3px var(--surface);margin-top:2px}
+.tb-badge{background:none;border:0}
+.tb-badge div{transform:translate(-50%,-50%);background:var(--r4);color:#fff;font-family:var(--f-display);font-weight:700;border-radius:8px;padding:6px 10px;text-align:center;line-height:1.1;box-shadow:0 2px 8px rgba(0,0,0,.25);white-space:nowrap;cursor:pointer}
+.tb-badge small{display:block;font-family:var(--f-body);font-weight:500;font-size:11px;opacity:.9}
+.map-hint{position:absolute;z-index:1000;left:50%;transform:translateX(-50%);top:12px;background:var(--ink);color:var(--surface);padding:6px 6px 6px 14px;border-radius:999px;font-size:12px;font-weight:600;display:flex;gap:8px;align-items:center;white-space:nowrap;max-width:calc(100% - 24px)}
+.map-hint button{background:var(--surface);color:var(--ink);border:0;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:600;cursor:pointer}
+.draft-pin span{display:block;width:22px;height:22px;border-radius:50%;background:var(--accent);border:3px solid var(--ink);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 35%,transparent);cursor:grab}
+#n-loc{margin:0;font-weight:600;color:var(--ink)} #n-loc[data-bad="1"]{color:var(--st-hukum)}
+.scale-key{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:8px 10px;font-size:11px;color:var(--muted)}
+.scale-key .ramp{display:flex;gap:2px;margin-top:4px}
+.scale-key .ramp i{width:22px;height:8px;display:block}
+.scale-key .ticks{display:flex;justify-content:space-between;font-family:var(--f-mono);margin-top:2px}
+@media (max-width:860px){
+  header.top{padding-block:8px;gap:4px 12px}
+  .brand h1{font-size:16px}
+  .brand small{display:none}
+  .demo{font-size:11px;padding:3px 8px}
+  #map{height:58vh;min-height:340px}
+  #map.lowzoom .kec-label em{display:none}
+  .kec-label b{line-height:26px;min-width:28px;font-size:13px;padding:0 8px}
+  .filters select{font-size:16px;padding:8px}
+  .rank li button{padding:11px 2px;grid-template-columns:minmax(0,1fr) 84px 28px}
+  .case{padding:10px 12px}
+  .btn{padding:11px 14px}
+  .leaflet-bottom.leaflet-left{margin-bottom:22px}
+  .scale-key{padding:6px 8px}
+  .leaflet-control-attribution{font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100vw}
+  .leaflet-touch .leaflet-bar a{width:36px;height:36px;line-height:36px}
+  .app footer{justify-content:flex-start}
+  .map-hint{white-space:normal;border-radius:14px;text-align:left}
+}
+.leaflet-control-layers-toggle{width:auto!important;height:auto!important;padding:7px 10px;font-size:12px;font-weight:600;color:var(--ink)!important;text-decoration:none}
+.leaflet-control-layers-toggle::after{content:"Peta dasar ▾"}
+.leaflet-control-layers-expanded .leaflet-control-layers-toggle{display:none}
+.leaflet-control-layers label{padding:3px 0;font-size:13px}
+.map-chip{position:absolute;z-index:900;right:10px;bottom:30px;background:var(--accent);color:var(--accent-ink);border:0;border-radius:999px;padding:10px 16px;font-weight:600;font-size:13px;box-shadow:0 3px 12px rgba(0,0,0,.3);cursor:pointer;white-space:nowrap;max-width:calc(100% - 190px);overflow:hidden;text-overflow:ellipsis}
+.to-map{position:fixed;z-index:1200;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--surface);border:0;border-radius:999px;padding:10px 14px;font-weight:600;font-size:13px;box-shadow:0 3px 12px rgba(0,0,0,.3);cursor:pointer}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="brand">
+      <h1>SIG Konflik Agraria Tulang Bawang</h1>
+      <small>Provinsi Lampung · pemetaan kasus per kecamatan dan kampung</small>
+    </div>
+    <nav class="crumbs" id="crumbs" aria-label="Tingkat wilayah"></nav>
+    <span class="demo">Data contoh, bukan kasus nyata</span>
+  </header>
+  <div class="main">
+    <div id="map" role="region" aria-label="Peta"></div>
+    <aside id="panel" aria-live="polite"></aside>
+  </div>
+  <footer><span>SIG Konflik Agraria Tulang Bawang · purwarupa dengan data contoh</span><span>Versi <span class="ver">1.4.0</span> · diperbarui 1 Des 2026</span></footer>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
+<script>
+const BUNDLE = {"kec":{"type":"FeatureCollection","features":[{"type":"Feature","properties":{"nama":"Banjar Agung","ref":null,"lp":[-4.2973,105.2525],"luas_km2":96},"geometry":{"type":"Polygon","coordinates":[[[105.1778,-4.299],[105.1782,-4.2967],[105.1706,-4.2961],[105.1683,-4.2997],[105.1635,-4.2988],[105.1608,-4.3014],[105.1559,-4.298],[105.1557,-4.2677],[105.211,-4.2688],[105.2138,-4.2786],[105.2174,-4.2787],[105.2222,-4.2783],[105.2274,-4.2738],[105.2346,-4.2768],[105.2513,-4.2678],[105.272,-4.2687],[105.2788,-4.2804],[105.2849,-4.2822],[105.2909,-4.282],[105.2903,-4.2773],[105.2962,-4.2721],[105.3157,-4.2684],[105.3207,-4.2643],[105.3265,-4.2665],[105.3273,-4.3147],[105.3247,-4.3113],[105.3215,-4.3091],[105.312,-4.3094],[105.3081,-4.3148],[105.3023,-4.3086],[105.294,-4.3201],[105.2916,-4.3189],[105.2829,-4.3239],[105.2786,-4.3224],[105.2723,-4.325],[105.2674,-4.3197],[105.2641,-4.3203],[105.2627,-4.3166],[105.2561,-4.3213],[105.2561,-4.3187],[105.2482,-4.3176],[105.2423,-4.3262],[105.2196,-4.3301],[105.2135,-4.3282],[105.2034,-4.3241],[105.1961,-4.3235],[105.1823,-4.3012],[105.1778,-4.299]]]}},{"type":"Feature","properties":{"nama":"Rawa Jitu Timur","ref":"18.05.18","lp":[-4.2652,105.7905],"luas_km2":174},"geometry":{"type":"Polygon","coordinates":[[[105.8215,-4.3813],[105.8151,-4.3657],[105.7969,-4.3506],[105.7883,-4.325],[105.7794,-4.3168],[105.7715,-4.3006],[105.7659,-4.2957],[105.7562,-4.1949],[105.7544,-4.1441],[105.7695,-4.1311],[105.7691,-4.1159],[105.7754,-4.1109],[105.7886,-4.1186],[105.8081,-4.124],[105.8147,-4.1307],[105.8204,-4.1421],[105.8219,-4.1582],[105.8182,-4.1595],[105.8259,-4.1918],[105.818,-4.2285],[105.8204,-4.2346],[105.8151,-4.3038],[105.8206,-4.3373],[105.8253,-4.3498],[105.836,-4.3621],[105.8579,-4.379],[105.8587,-4.3891],[105.8523,-4.4024],[105.8529,-4.4058],[105.8291,-4.4053],[105.8252,-4.4033],[105.8215,-4.3813]]]}},{"type":"Feature","properties":{"nama":"Banjar Margo","ref":null,"lp":[-4.2329,105.2828],"luas_km2":158},"geometry":{"type":"Polygon","coordinates":[[[105.2936,-4.2023],[105.3061,-4.2031],[105.3181,-4.2005],[105.3235,-4.2035],[105.3453,-4.2039],[105.3486,-4.1886],[105.3567,-4.1821],[105.3659,-4.1815],[105.3634,-4.231],[105.3661,-4.2349],[105.3606,-4.2375],[105.3604,-4.2397],[105.3646,-4.2428],[105.3748,-4.24],[105.3812,-4.2304],[105.3929,-4.2272],[105.3967,-4.2192],[105.4027,-4.2191],[105.4019,-4.2221],[105.4021,-4.2234],[105.4077,-4.237],[105.403,-4.2492],[105.3999,-4.254],[105.3956,-4.2547],[105.3799,-4.2502],[105.3795,-4.2506],[105.3763,-4.2562],[105.3823,-4.2673],[105.3749,-4.2737],[105.3742,-4.2793],[105.3564,-4.2803],[105.3399,-4.2756],[105.3404,-4.2716],[105.3428,-4.2708],[105.341,-4.2679],[105.3326,-4.2688],[105.3217,-4.2642],[105.3207,-4.2643],[105.3157,-4.2684],[105.2962,-4.2721],[105.2903,-4.2773],[105.2909,-4.282],[105.2849,-4.2822],[105.2788,-4.2804],[105.272,-4.2687],[105.2513,-4.2678],[105.2346,-4.2768],[105.2274,-4.2738],[105.2222,-4.2783],[105.2174,-4.2787],[105.2138,-4.2786],[105.211,-4.2688],[105.1888,-4.2683],[105.1882,-4.2405],[105.1951,-4.2347],[105.2109,-4.2297],[105.2193,-4.2242],[105.2156,-4.2147],[105.2266,-4.21],[105.2209,-4.1956],[105.2403,-4.1896],[105.2427,-4.195],[105.2665,-4.2135],[105.2688,-4.218],[105.2731,-4.2131],[105.277,-4.2156],[105.2847,-4.2128],[105.2936,-4.2023]]]}},{"type":"Feature","properties":{"nama":"Gedung Aji","ref":null,"lp":[-4.3065,105.3614],"luas_km2":83},"geometry":{"type":"MultiPolygon","coordinates":[[[[105.3326,-4.2688],[105.341,-4.2679],[105.3428,-4.2708],[105.3404,-4.2716],[105.3399,-4.2756],[105.3564,-4.2803],[105.3742,-4.2793],[105.3749,-4.2737],[105.3823,-4.2673],[105.3969,-4.2673],[105.3969,-4.2704],[105.4057,-4.2714],[105.4079,-4.3032],[105.3834,-4.3098],[105.391,-4.3191],[105.3878,-4.3243],[105.356,-4.3287],[105.3554,-4.3489],[105.3499,-4.352],[105.337,-4.352],[105.3247,-4.3447],[105.3247,-4.3113],[105.3273,-4.3147],[105.3265,-4.2665],[105.3326,-4.2688]]],[[[105.6059,-4.2193],[105.6151,-4.2228],[105.6144,-4.2489],[105.6016,-4.2561],[105.6001,-4.2499],[105.6045,-4.2447],[105.5993,-4.232],[105.5949,-4.2285],[105.5926,-4.2314],[105.5937,-4.2454],[105.5375,-4.25],[105.537,-4.2423],[105.5437,-4.241],[105.5471,-4.235],[105.5467,-4.2309],[105.5391,-4.2218],[105.55,-4.2138],[105.5557,-4.2146],[105.5557,-4.211],[105.5584,-4.211],[105.5578,-4.2047],[105.5686,-4.2151],[105.5943,-4.2249],[105.5944,-4.2229],[105.6059,-4.2193]]]]}},{"type":"Feature","properties":{"nama":"Banjar Baru","ref":null,"lp":[-4.3345,105.2776],"luas_km2":70},"geometry":{"type":"MultiPolygon","coordinates":[[[[105.2738,-4.4132],[105.2806,-4.4032],[105.2971,-4.4126],[105.2928,-4.4233],[105.2869,-4.4194],[105.2849,-4.4222],[105.2738,-4.4132]]],[[[105.2955,-4.3718],[105.2964,-4.3768],[105.2919,-4.376],[105.2898,-4.3856],[105.2849,-4.388],[105.2868,-4.389],[105.2854,-4.3915],[105.2813,-4.3894],[105.2789,-4.3938],[105.2763,-4.3922],[105.2732,-4.3939],[105.2795,-4.3997],[105.2778,-4.4023],[105.2753,-4.4004],[105.2725,-4.4052],[105.2686,-4.4068],[105.2657,-4.4044],[105.2701,-4.4007],[105.264,-4.3978],[105.2655,-4.3952],[105.2624,-4.3933],[105.2639,-4.391],[105.2581,-4.3703],[105.2691,-4.3642],[105.2743,-4.3678],[105.2791,-4.364],[105.2869,-4.372],[105.2929,-4.3673],[105.2925,-4.3702],[105.2955,-4.3718]]],[[[105.2423,-4.3852],[105.2163,-4.3919],[105.2147,-4.3869],[105.206,-4.3791],[105.201,-4.3596],[105.1955,-4.3562],[105.2015,-4.3523],[105.207,-4.3519],[105.2098,-4.3592],[105.2196,-4.3578],[105.222,-4.3635],[105.2269,-4.3635],[105.2269,-4.3592],[105.2294,-4.3593],[105.2318,-4.3607],[105.2319,-4.367],[105.2352,-4.3671],[105.2353,-4.3695],[105.2383,-4.3666],[105.2354,-4.3623],[105.2396,-4.3616],[105.243,-4.3743],[105.2423,-4.3852]]],[[[105.2015,-4.3244],[105.221,-4.3306],[105.2242,-4.3347],[105.2248,-4.341],[105.2118,-4.3498],[105.2122,-4.3466],[105.1948,-4.3545],[105.1936,-4.3487],[105.1973,-4.3464],[105.1954,-4.3433],[105.2001,-4.3403],[105.1984,-4.3371],[105.2017,-4.3353],[105.1991,-4.3325],[105.2031,-4.3304],[105.2015,-4.3244]]],[[[105.2655,-4.3551],[105.2569,-4.3431],[105.2502,-4.3399],[105.2459,-4.3524],[105.2361,-4.3576],[105.2318,-4.3497],[105.2275,-4.3509],[105.2254,-4.348],[105.23,-4.3451],[105.2262,-4.3368],[105.2349,-4.3322],[105.2353,-4.3282],[105.2425,-4.3261],[105.2482,-4.3176],[105.2561,-4.3187],[105.2561,-4.3213],[105.2627,-4.3166],[105.2641,-4.3203],[105.2674,-4.3197],[105.2723,-4.325],[105.2786,-4.3224],[105.2829,-4.3239],[105.2916,-4.3189],[105.294,-4.3201],[105.3023,-4.3086],[105.3081,-4.3148],[105.312,-4.3094],[105.3215,-4.3091],[105.3247,-4.3113],[105.3247,-4.3447],[105.3428,-4.3564],[105.3178,-4.3547],[105.3179,-4.3575],[105.3131,-4.3592],[105.3018,-4.359],[105.2962,-4.3474],[105.3013,-4.3447],[105.2953,-4.345],[105.2954,-4.3388],[105.2697,-4.3399],[105.2752,-4.351],[105.2655,-4.3551]]]]}},{"type":"Feature","properties":{"nama":"Penawar Tama","ref":null,"lp":[-4.1875,105.4355],"luas_km2":129},"geometry":{"type":"Polygon","coordinates":[[[105.4077,-4.2174],[105.3951,-4.2193],[105.3929,-4.2272],[105.3812,-4.2304],[105.3748,-4.24],[105.3646,-4.2428],[105.3604,-4.2397],[105.3606,-4.2375],[105.3661,-4.2349],[105.3634,-4.231],[105.3673,-4.159],[105.3646,-4.1554],[105.366,-4.1297],[105.3877,-4.1312],[105.3902,-4.141],[105.4006,-4.1381],[105.403,-4.1269],[105.4219,-4.1271],[105.4225,-4.1625],[105.4344,-4.1635],[105.4345,-4.1661],[105.4593,-4.1665],[105.4591,-4.1624],[105.467,-4.1624],[105.4671,-4.1469],[105.4884,-4.1469],[105.4884,-4.1546],[105.5066,-4.1546],[105.5071,-4.184],[105.5035,-4.1909],[105.499,-4.1938],[105.4982,-4.198],[105.5088,-4.1981],[105.5083,-4.2136],[105.4964,-4.2136],[105.4964,-4.2173],[105.4924,-4.2173],[105.4921,-4.2324],[105.4876,-4.2325],[105.4857,-4.232],[105.4857,-4.2223],[105.4828,-4.2152],[105.4761,-4.2101],[105.4679,-4.1984],[105.4621,-4.2008],[105.4562,-4.2174],[105.4471,-4.2217],[105.4471,-4.2236],[105.4264,-4.2299],[105.4204,-4.221],[105.4192,-4.2203],[105.4077,-4.2174]]]}},{"type":"Feature","properties":{"nama":"Meraksa Aji","ref":null,"lp":[-4.2812,105.4391],"luas_km2":67},"geometry":{"type":"Polygon","coordinates":[[[105.4719,-4.2586],[105.4717,-4.2909],[105.4769,-4.291],[105.4768,-4.3203],[105.4782,-4.3172],[105.4778,-4.3217],[105.4869,-4.3228],[105.487,-4.3352],[105.4756,-4.345],[105.4706,-4.3461],[105.4661,-4.3444],[105.4644,-4.3409],[105.4713,-4.3314],[105.4676,-4.3215],[105.4415,-4.3033],[105.4388,-4.3032],[105.4369,-4.3121],[105.4316,-4.314],[105.4231,-4.3059],[105.4147,-4.3035],[105.408,-4.3044],[105.4057,-4.2714],[105.3969,-4.2704],[105.3969,-4.2673],[105.3823,-4.2673],[105.3763,-4.2562],[105.3799,-4.2502],[105.3942,-4.255],[105.4013,-4.2538],[105.4077,-4.237],[105.4019,-4.2221],[105.404,-4.2177],[105.4077,-4.2174],[105.4204,-4.221],[105.4264,-4.2299],[105.4471,-4.2236],[105.4469,-4.2285],[105.4379,-4.2328],[105.4338,-4.2447],[105.4313,-4.241],[105.4285,-4.2431],[105.4278,-4.2381],[105.4261,-4.238],[105.4238,-4.2422],[105.4155,-4.2424],[105.4154,-4.2462],[105.4385,-4.2466],[105.4449,-4.2559],[105.4438,-4.2587],[105.4719,-4.2586]]]}},{"type":"Feature","properties":{"nama":"Rawa Jitu Selatan","ref":null,"lp":[-4.2452,105.7067],"luas_km2":113},"geometry":{"type":"Polygon","coordinates":[[[105.6526,-4.1963],[105.6836,-4.1933],[105.6832,-4.189],[105.7198,-4.1855],[105.7209,-4.1983],[105.7562,-4.1949],[105.7659,-4.2957],[105.7559,-4.2886],[105.7465,-4.2855],[105.7109,-4.2871],[105.7082,-4.2628],[105.6916,-4.2648],[105.6906,-4.2602],[105.6811,-4.2611],[105.6818,-4.2702],[105.6724,-4.265],[105.6599,-4.2702],[105.6578,-4.2762],[105.6619,-4.2825],[105.6546,-4.2865],[105.6507,-4.2853],[105.651,-4.2778],[105.6462,-4.2729],[105.6545,-4.2639],[105.6507,-4.2301],[105.6525,-4.2177],[105.6514,-4.2178],[105.6526,-4.1963]]]}},{"type":"Feature","properties":{"nama":"Dente Teladas","ref":null,"lp":[-4.4995,105.7986],"luas_km2":521},"geometry":{"type":"Polygon","coordinates":[[[105.6875,-4.471],[105.6771,-4.4577],[105.6932,-4.4507],[105.7028,-4.4508],[105.7093,-4.4407],[105.7219,-4.4436],[105.7308,-4.4423],[105.7275,-4.4379],[105.738,-4.4269],[105.7438,-4.4098],[105.7538,-4.4028],[105.7537,-4.3985],[105.7425,-4.3957],[105.7429,-4.3929],[105.7324,-4.3943],[105.7291,-4.3936],[105.7264,-4.3894],[105.7373,-4.3784],[105.7638,-4.3338],[105.7754,-4.3086],[105.7794,-4.3168],[105.7883,-4.325],[105.7969,-4.3506],[105.816,-4.3677],[105.8197,-4.377],[105.8252,-4.4033],[105.8291,-4.4053],[105.8529,-4.4058],[105.8536,-4.4109],[105.8645,-4.4111],[105.8886,-4.4376],[105.9027,-4.4344],[105.9124,-4.4376],[105.9038,-4.4628],[105.8989,-4.4937],[105.9,-4.5219],[105.9053,-4.5505],[105.8933,-4.5611],[105.8866,-4.5729],[105.8828,-4.5875],[105.8834,-4.6038],[105.8882,-4.6247],[105.8912,-4.6235],[105.8998,-4.6349],[105.905,-4.6347],[105.9059,-4.6381],[105.9096,-4.6371],[105.9147,-4.6412],[105.8977,-4.6831],[105.8929,-4.685],[105.8773,-4.6793],[105.8703,-4.683],[105.8534,-4.6762],[105.8511,-4.6693],[105.8567,-4.6518],[105.8573,-4.6326],[105.8545,-4.63],[105.844,-4.6303],[105.8376,-4.6197],[105.832,-4.6217],[105.8274,-4.6404],[105.8095,-4.6537],[105.803,-4.6528],[105.7998,-4.6448],[105.7905,-4.6358],[105.7814,-4.6343],[105.7819,-4.6256],[105.7788,-4.6228],[105.7832,-4.6141],[105.7791,-4.612],[105.7787,-4.6052],[105.7831,-4.6035],[105.7842,-4.5977],[105.792,-4.5891],[105.8005,-4.5916],[105.8047,-4.5856],[105.803,-4.5805],[105.7949,-4.5812],[105.7936,-4.5796],[105.7945,-4.573],[105.7999,-4.5696],[105.798,-4.5574],[105.7892,-4.5494],[105.7862,-4.55],[105.7838,-4.5566],[105.7714,-4.5532],[105.7675,-4.5423],[105.7735,-4.5372],[105.7733,-4.5323],[105.769,-4.5284],[105.7587,-4.5321],[105.7519,-4.5215],[105.7458,-4.5218],[105.7447,-4.53],[105.7391,-4.535],[105.7314,-4.5374],[105.7283,-4.5366],[105.7243,-4.5281],[105.7185,-4.5315],[105.7082,-4.5281],[105.7063,-4.5182],[105.6929,-4.5125],[105.6929,-4.5095],[105.6987,-4.5036],[105.6973,-4.4954],[105.693,-4.4907],[105.6789,-4.485],[105.6875,-4.471]]]}},{"type":"Feature","properties":{"nama":"Gedung Meneng","ref":null,"lp":[-4.4475,105.5155],"luas_km2":957},"geometry":{"type":"Polygon","coordinates":[[[105.6477,-4.5095],[105.644,-4.5073],[105.6411,-4.5009],[105.6455,-4.4954],[105.6453,-4.4831],[105.6429,-4.481],[105.6327,-4.4821],[105.6267,-4.4883],[105.6268,-4.5009],[105.6205,-4.5179],[105.6128,-4.518],[105.603,-4.522],[105.5968,-4.5139],[105.5876,-4.5151],[105.5849,-4.5194],[105.5841,-4.5323],[105.5809,-4.5355],[105.5739,-4.5314],[105.5732,-4.522],[105.5706,-4.5193],[105.5612,-4.5171],[105.5503,-4.5209],[105.5338,-4.5204],[105.5368,-4.5131],[105.535,-4.5091],[105.5241,-4.5073],[105.5221,-4.4991],[105.5135,-4.4967],[105.5103,-4.4916],[105.5073,-4.4919],[105.505,-4.4956],[105.4971,-4.4948],[105.4915,-4.4825],[105.4892,-4.4832],[105.4873,-4.4893],[105.4828,-4.4873],[105.4781,-4.4969],[105.4735,-4.4956],[105.4751,-4.4912],[105.4722,-4.4898],[105.4711,-4.4941],[105.4683,-4.4913],[105.4631,-4.4937],[105.4663,-4.4932],[105.4644,-4.4969],[105.4583,-4.4924],[105.4516,-4.4926],[105.4438,-4.5028],[105.437,-4.5016],[105.4337,-4.5069],[105.4265,-4.5074],[105.4237,-4.5099],[105.4193,-4.5076],[105.4152,-4.5101],[105.4117,-4.5187],[105.4086,-4.5183],[105.4069,-4.5145],[105.4036,-4.5152],[105.4029,-4.5119],[105.3953,-4.5153],[105.3884,-4.5145],[105.3901,-4.5156],[105.3886,-4.5178],[105.3811,-4.517],[105.3752,-4.5221],[105.3692,-4.5214],[105.3699,-4.5259],[105.3632,-4.5282],[105.3614,-4.5359],[105.3581,-4.539],[105.3535,-4.5389],[105.3564,-4.5465],[105.3532,-4.5508],[105.3481,-4.5483],[105.3462,-4.5514],[105.3399,-4.553],[105.3377,-4.5639],[105.3314,-4.5669],[105.3297,-4.5657],[105.3296,-4.5704],[105.3277,-4.5683],[105.328,-4.5756],[105.3235,-4.5723],[105.3222,-4.5776],[105.3197,-4.5755],[105.3183,-4.5785],[105.3159,-4.5774],[105.3121,-4.5797],[105.3122,-4.5855],[105.31,-4.5879],[105.3116,-4.5896],[105.3089,-4.5935],[105.3023,-4.5948],[105.3013,-4.5982],[105.3044,-4.5999],[105.3042,-4.6042],[105.2994,-4.6052],[105.2994,-4.6084],[105.2963,-4.6072],[105.2968,-4.6128],[105.2937,-4.6135],[105.2933,-4.6169],[105.289,-4.6137],[105.2855,-4.6155],[105.2858,-4.6176],[105.2883,-4.6172],[105.2861,-4.6223],[105.2824,-4.6199],[105.2785,-4.6219],[105.2753,-4.6206],[105.2728,-4.6258],[105.2716,-4.6224],[105.2691,-4.6218],[105.2689,-4.6241],[105.2631,-4.6224],[105.2642,-4.6256],[105.2601,-4.6293],[105.2636,-4.6315],[105.2617,-4.6357],[105.2509,-4.6375],[105.246,-4.6361],[105.2415,-4.6106],[105.2437,-4.5847],[105.236,-4.5776],[105.2303,-4.566],[105.2311,-4.5531],[105.2375,-4.5466],[105.2352,-4.5422],[105.2401,-4.5358],[105.2391,-4.5276],[105.2439,-4.5261],[105.2422,-4.5235],[105.2465,-4.5201],[105.2495,-4.5209],[105.2494,-4.5163],[105.2523,-4.5142],[105.2604,-4.5126],[105.2646,-4.5051],[105.2788,-4.5083],[105.2777,-4.5026],[105.2713,-4.4963],[105.2708,-4.4916],[105.2744,-4.4823],[105.2941,-4.4829],[105.3128,-4.4781],[105.3392,-4.4568],[105.3326,-4.4511],[105.3202,-4.4444],[105.3231,-4.4259],[105.3322,-4.4211],[105.3337,-4.4008],[105.3386,-4.4011],[105.3611,-4.4333],[105.3725,-4.427],[105.3794,-4.4133],[105.3889,-4.4016],[105.3953,-4.3755],[105.3662,-4.3627],[105.3649,-4.3576],[105.3696,-4.35],[105.3688,-4.3451],[105.3642,-4.3399],[105.3685,-4.327],[105.3878,-4.3243],[105.391,-4.3191],[105.3839,-4.3097],[105.4147,-4.3035],[105.4231,-4.3059],[105.4316,-4.314],[105.4369,-4.3121],[105.4394,-4.3033],[105.4429,-4.3043],[105.4573,-4.3143],[105.4685,-4.3239],[105.4706,-4.3295],[105.4704,-4.3327],[105.4683,-4.3356],[105.4645,-4.3391],[105.4649,-4.3402],[105.4644,-4.3409],[105.4661,-4.3444],[105.4706,-4.3461],[105.4724,-4.3457],[105.4737,-4.346],[105.4756,-4.345],[105.487,-4.3352],[105.487,-4.3346],[105.4924,-4.3345],[105.497,-4.3414],[105.4991,-4.3652],[105.5001,-4.3672],[105.5007,-4.3673],[105.5018,-4.3687],[105.5061,-4.3687],[105.5116,-4.3645],[105.5107,-4.3556],[105.5247,-4.3546],[105.5253,-4.3615],[105.5323,-4.3661],[105.5471,-4.3941],[105.5482,-4.3948],[105.5496,-4.3946],[105.5615,-4.386],[105.565,-4.3746],[105.5699,-4.3749],[105.5753,-4.384],[105.5873,-4.3782],[105.5906,-4.3677],[105.6002,-4.3546],[105.6038,-4.3543],[105.6118,-4.3625],[105.6163,-4.3628],[105.6254,-4.3421],[105.6301,-4.3413],[105.6354,-4.3456],[105.6361,-4.3605],[105.6404,-4.3635],[105.6446,-4.3625],[105.6432,-4.3373],[105.6764,-4.3347],[105.6847,-4.3304],[105.6803,-4.2815],[105.6767,-4.2764],[105.6816,-4.2741],[105.6815,-4.2733],[105.6823,-4.2728],[105.6811,-4.2611],[105.6906,-4.2602],[105.6916,-4.2648],[105.7082,-4.2628],[105.7109,-4.2871],[105.7465,-4.2855],[105.7559,-4.2886],[105.7715,-4.3006],[105.7754,-4.3084],[105.7638,-4.3338],[105.7373,-4.3784],[105.7264,-4.3894],[105.7291,-4.3936],[105.7324,-4.3943],[105.7429,-4.3929],[105.7425,-4.3957],[105.7537,-4.3985],[105.7538,-4.4028],[105.7438,-4.4098],[105.738,-4.4269],[105.7275,-4.4379],[105.7308,-4.4423],[105.7219,-4.4436],[105.7093,-4.4407],[105.7028,-4.4508],[105.6932,-4.4507],[105.6771,-4.4577],[105.6875,-4.471],[105.6789,-4.485],[105.674,-4.4863],[105.6747,-4.4928],[105.6712,-4.4993],[105.6605,-4.5006],[105.6578,-4.507],[105.6477,-4.5095]]]}},{"type":"Feature","properties":{"nama":"Menggala","ref":null,"lp":[-4.539,105.1994],"luas_km2":174},"geometry":{"type":"Polygon","coordinates":[[[105.1971,-4.5956],[105.1941,-4.5922],[105.1909,-4.5922],[105.1803,-4.5683],[105.175,-4.5665],[105.1703,-4.5607],[105.1755,-4.5599],[105.1755,-4.5465],[105.1685,-4.5465],[105.1653,-4.5434],[105.1633,-4.5473],[105.1589,-4.5447],[105.1644,-4.5306],[105.1753,-4.5288],[105.1778,-4.5073],[105.1809,-4.5053],[105.1821,-4.478],[105.1888,-4.4756],[105.1966,-4.4668],[105.1996,-4.4674],[105.2046,-4.4641],[105.2064,-4.4557],[105.201,-4.4493],[105.2024,-4.4352],[105.2568,-4.4384],[105.29,-4.4566],[105.3196,-4.4483],[105.3202,-4.4444],[105.3326,-4.4511],[105.3392,-4.4568],[105.3128,-4.4781],[105.2941,-4.4829],[105.2744,-4.4823],[105.2708,-4.4916],[105.2713,-4.4963],[105.2777,-4.5026],[105.2788,-4.5083],[105.2646,-4.5051],[105.2604,-4.5126],[105.2523,-4.5142],[105.2494,-4.5163],[105.2495,-4.5209],[105.2465,-4.5201],[105.2422,-4.5235],[105.2439,-4.5261],[105.2391,-4.5276],[105.2401,-4.5358],[105.2352,-4.5422],[105.2375,-4.5466],[105.2311,-4.5531],[105.2303,-4.566],[105.236,-4.5776],[105.2437,-4.5847],[105.2415,-4.6106],[105.2466,-4.6394],[105.2341,-4.6402],[105.2281,-4.6431],[105.2269,-4.6396],[105.2236,-4.6424],[105.2168,-4.6361],[105.2122,-4.6356],[105.2102,-4.6323],[105.2187,-4.6155],[105.2165,-4.6094],[105.2115,-4.6053],[105.215,-4.5992],[105.1971,-4.5956]]]}},{"type":"Feature","properties":{"nama":"Menggala Timur","ref":null,"lp":[-4.3924,105.3354],"luas_km2":145},"geometry":{"type":"Polygon","coordinates":[[[105.3178,-4.3547],[105.3415,-4.3577],[105.3428,-4.3564],[105.337,-4.352],[105.3499,-4.352],[105.3554,-4.3489],[105.356,-4.3287],[105.3685,-4.327],[105.3642,-4.3399],[105.3693,-4.3469],[105.3649,-4.3576],[105.3662,-4.3627],[105.3953,-4.3755],[105.3889,-4.4016],[105.3794,-4.4133],[105.3725,-4.427],[105.3611,-4.4333],[105.3386,-4.4011],[105.3337,-4.4008],[105.3322,-4.4211],[105.3231,-4.4259],[105.3196,-4.4483],[105.2999,-4.4541],[105.29,-4.4566],[105.2568,-4.4384],[105.2024,-4.4352],[105.203,-4.4289],[105.2131,-4.4284],[105.2131,-4.4158],[105.2174,-4.4157],[105.2189,-4.4183],[105.224,-4.4169],[105.2252,-4.4109],[105.2302,-4.4141],[105.2329,-4.4095],[105.2311,-4.4088],[105.232,-4.4052],[105.2382,-4.4057],[105.2409,-4.399],[105.2556,-4.4015],[105.2536,-4.3937],[105.2516,-4.3951],[105.2485,-4.3883],[105.2425,-4.3856],[105.243,-4.3743],[105.2396,-4.3616],[105.2361,-4.3576],[105.2459,-4.3524],[105.2502,-4.3399],[105.2569,-4.3431],[105.2655,-4.3551],[105.2752,-4.351],[105.2697,-4.3399],[105.2954,-4.3388],[105.2953,-4.345],[105.3013,-4.3447],[105.2962,-4.3474],[105.3018,-4.359],[105.3131,-4.3592],[105.3179,-4.3575],[105.3178,-4.3547]],[[105.2849,-4.4222],[105.2869,-4.4194],[105.2928,-4.4233],[105.2971,-4.4126],[105.2806,-4.4032],[105.2755,-4.409],[105.2752,-4.4111],[105.2738,-4.4132],[105.2849,-4.4222]],[[105.2791,-4.364],[105.2743,-4.3678],[105.2691,-4.3642],[105.2581,-4.3703],[105.2639,-4.391],[105.2624,-4.3933],[105.2655,-4.3952],[105.264,-4.3978],[105.2701,-4.4007],[105.2657,-4.4044],[105.2686,-4.4068],[105.2725,-4.4052],[105.2753,-4.4004],[105.2778,-4.4023],[105.2795,-4.3997],[105.2741,-4.3948],[105.2739,-4.3935],[105.2746,-4.3932],[105.2789,-4.3938],[105.2813,-4.3894],[105.2854,-4.3915],[105.2868,-4.389],[105.2849,-4.388],[105.2898,-4.3856],[105.2919,-4.376],[105.2964,-4.3768],[105.2955,-4.3718],[105.2943,-4.3712],[105.2929,-4.3673],[105.2869,-4.372],[105.2791,-4.364]]]}},{"type":"Feature","properties":{"nama":"Gedung Aji Baru","ref":null,"lp":[-4.2079,105.5333],"luas_km2":99},"geometry":{"type":"MultiPolygon","coordinates":[[[[105.6525,-4.2177],[105.6507,-4.2301],[105.6545,-4.2639],[105.6462,-4.2729],[105.6415,-4.2722],[105.6353,-4.2796],[105.6373,-4.283],[105.6357,-4.2935],[105.6262,-4.2979],[105.6192,-4.307],[105.604,-4.3131],[105.5995,-4.3082],[105.6028,-4.3001],[105.5975,-4.2938],[105.6013,-4.2832],[105.607,-4.2803],[105.6143,-4.2909],[105.6192,-4.2829],[105.6147,-4.2641],[105.6016,-4.2561],[105.6144,-4.2489],[105.6163,-4.2231],[105.6525,-4.2177]]],[[[105.5531,-4.1765],[105.5522,-4.1779],[105.5792,-4.1875],[105.5787,-4.1894],[105.5972,-4.1957],[105.6049,-4.1959],[105.6059,-4.2193],[105.5944,-4.2229],[105.5943,-4.2249],[105.5686,-4.2151],[105.5578,-4.2047],[105.5584,-4.211],[105.5557,-4.211],[105.5557,-4.2146],[105.55,-4.2138],[105.5391,-4.2218],[105.5468,-4.232],[105.5469,-4.2329],[105.5437,-4.241],[105.5376,-4.2422],[105.5317,-4.241],[105.5191,-4.2492],[105.5121,-4.2479],[105.5095,-4.2449],[105.5096,-4.2378],[105.5052,-4.2323],[105.4921,-4.2337],[105.4924,-4.2173],[105.4964,-4.2173],[105.4964,-4.2136],[105.5083,-4.2136],[105.5088,-4.1981],[105.4982,-4.198],[105.499,-4.1938],[105.5035,-4.1909],[105.5071,-4.184],[105.5071,-4.1655],[105.5297,-4.1659],[105.5531,-4.1765]]]]}},{"type":"Feature","properties":{"nama":"Rawa Pitu","ref":null,"lp":[-4.3107,105.6465],"luas_km2":173},"geometry":{"type":"Polygon","coordinates":[[[105.5247,-4.3546],[105.5107,-4.3556],[105.5076,-4.3254],[105.5397,-4.323],[105.5386,-4.3028],[105.5453,-4.3022],[105.5438,-4.2834],[105.5517,-4.2827],[105.5489,-4.2491],[105.5937,-4.2454],[105.5928,-4.2312],[105.5949,-4.2285],[105.5993,-4.232],[105.6045,-4.2447],[105.6001,-4.2499],[105.5999,-4.2545],[105.6014,-4.2555],[105.6016,-4.2561],[105.6147,-4.2641],[105.6192,-4.2829],[105.6143,-4.2909],[105.607,-4.2803],[105.6013,-4.2832],[105.5975,-4.2938],[105.6028,-4.3001],[105.5995,-4.3082],[105.604,-4.3131],[105.6192,-4.307],[105.6262,-4.2979],[105.6357,-4.2935],[105.6373,-4.283],[105.6355,-4.28],[105.6415,-4.2722],[105.6462,-4.2729],[105.651,-4.2778],[105.6499,-4.2842],[105.6508,-4.2846],[105.6507,-4.2853],[105.6546,-4.2865],[105.6619,-4.2825],[105.6578,-4.2762],[105.6599,-4.2702],[105.6724,-4.265],[105.6811,-4.2698],[105.6816,-4.2741],[105.6767,-4.2764],[105.6803,-4.2815],[105.6847,-4.3304],[105.6764,-4.3347],[105.6432,-4.3373],[105.6446,-4.3625],[105.6404,-4.3635],[105.6361,-4.3605],[105.6354,-4.3456],[105.6301,-4.3413],[105.6254,-4.3421],[105.6163,-4.3628],[105.6118,-4.3625],[105.6038,-4.3543],[105.6002,-4.3546],[105.5906,-4.3677],[105.5873,-4.3782],[105.5753,-4.384],[105.5699,-4.3749],[105.565,-4.3746],[105.5615,-4.386],[105.5496,-4.3946],[105.5471,-4.3941],[105.5323,-4.3661],[105.5253,-4.3615],[105.5247,-4.3546]]]}},{"type":"Feature","properties":{"nama":"Penawar Aji","ref":null,"lp":[-4.2872,105.5079],"luas_km2":104},"geometry":{"type":"Polygon","coordinates":[[[105.5076,-4.3254],[105.5116,-4.3645],[105.5061,-4.3687],[105.5018,-4.3687],[105.4991,-4.3652],[105.4968,-4.3393],[105.4924,-4.3345],[105.487,-4.3346],[105.4869,-4.3228],[105.4778,-4.3217],[105.4782,-4.3172],[105.4768,-4.3203],[105.4769,-4.291],[105.4717,-4.2909],[105.4719,-4.2586],[105.4438,-4.2587],[105.4449,-4.2559],[105.4385,-4.2466],[105.4154,-4.2462],[105.4155,-4.2424],[105.4238,-4.2422],[105.4278,-4.2381],[105.4285,-4.2431],[105.4313,-4.241],[105.4323,-4.2447],[105.4335,-4.2442],[105.4338,-4.2447],[105.434,-4.2441],[105.435,-4.2437],[105.4388,-4.2324],[105.4469,-4.2285],[105.4471,-4.2217],[105.4562,-4.2174],[105.4621,-4.2008],[105.4679,-4.1984],[105.4761,-4.2101],[105.4828,-4.2152],[105.4857,-4.2223],[105.4857,-4.2325],[105.4921,-4.2324],[105.4921,-4.2337],[105.5052,-4.2323],[105.5096,-4.2378],[105.5095,-4.2449],[105.5121,-4.2479],[105.5128,-4.2482],[105.5191,-4.2492],[105.5334,-4.2414],[105.537,-4.2423],[105.5375,-4.25],[105.5489,-4.249],[105.5517,-4.2827],[105.5438,-4.2834],[105.5453,-4.3022],[105.5386,-4.3028],[105.5397,-4.323],[105.5076,-4.3254]]]}}]},"kampung":{"Menggala":["Menggala Selatan","Ujung Gunung","Menggala Tengah","Menggala Kota","Bujung Tenuk","Ujung Gunung Ilir","Astra Ksetra","Kagungan Rahayu","Tiuh Tohou"],"Gedung Aji":["Aji Jaya KNPI","Kecubung Jaya","Kecubung Mulya","Gedung Aji","Penawar","Penawar Baru","Aji Murni Jaya","Aji Mesir","Aji Permai Talang Buah","Bandar Aji Jaya"],"Banjar Agung":["Banjar Agung","Tri Darma Wirajaya","Moris Jaya","Tunggal Warga","Dwi Warga Tunggal Jaya","Tri Mulya Jaya","Tri Mukti Jaya","Tri Tunggal Jaya","Warga Makmur Jaya","Warga Indah Jaya","Banjar Dewa"],"Gedung Meneng":["Gunung Tapa","Gedung Meneng","Bakung Udik","Bakung Ilir","Gedung Bandar Rahayu","Gunung Tapa Ilir","Gunung Tapa Tengah","Gunung Tapa Udik","Gedung Bandar Rejo","Bakung Rahayu","Gedung Meneng Baru"],"Rawa Jitu Selatan":["Yudha Karya Jitu","Gedung Karya Jitu","Hargo Rejo","Wono Agung","Karya Jitu Mukti","Bumi Ratu","Medasari","Hargo Mulyo","Karya Cipta Abadi"],"Penawar Tama":["Tri Rejo Mulyo","Tri Jaya","Sidoharjo","Sido Mulyo","Boga Tama","Wira Tama","Tri Tunggal Jaya","Pulo Gadung","Sidodadi","Dwimulyo","Rejo Sari","Wira Agung Sari","Sidomakmur","Trikarya"],"Rawa Jitu Timur":["Bumi Dipasena Utama","Bumi Dipasena Agung","Bumi Dipasena Jaya","Bumi Dipasena Abadi","Bumi Dipasena Makmur","Bumi Sentosa","Bumi Dipasena Mulya","Bumi Dipasena Sejahtera"],"Banjar Margo":["Bujuk Agung","Ringin Sari","Suka Maju","Catur Karya Buana Jaya","Purwa Jaya","Penawar Jaya","Agung Dalam","Sumber Makmur","Tri Tunggal Jaya","Agung Jaya","Penawar Rejo","Mekar Jaya"],"Rawa Pitu":["Sumber Agung","Batang Hari","Panggung Mulyo","Duto Yoso Mulyo","Andalas Cermin","Rawa Ragil","Gedung Jaya","Bumi Sari","Mulyo Dadi"],"Penawar Aji":["Gedung Harapan","Gedung Asri","Gedung Rejo Sakti","Pasar Batang","Suka Makmur","Karya Makmur","Wono Rejo","Panca Tunggal Jaya","Sumber Sari"],"Dente Teladas":["Teladas","Kekatung","Kuala Teladas","Mahabang","Sungai Nibung","Pasiran Jaya","Bratasena Adiwarna","Bratasena Mandiri","Way Dente","Dente Makmur","Pendowo Asri","Sungai Burung"],"Meraksa Aji":["Bangun Rejo","Paduan Rajawali","Karya Bhakti","Sukarame","Bina Bumi","Mulyo Aji","Kecubung Raya","Marga Jaya"],"Gedung Aji Baru":["Sidomukti","Mesir Dwi Jaya","Makartitama","Suka Bhakti","Batu Ampar","Setia Tama","Sumber Jaya","Mekar Asri","Sidomekar"],"Banjar Baru":["Panca Mulia","Panca Karsa Purna Jaya","Kahuripan Jaya","Bawang Sakti Jaya","Mekar Jaya","Balai Murni Jaya","Mekar Indah Jaya","Jaya Makmur","Bawang Tirto Mulyo","Karya Murni Jaya"],"Menggala Timur":["Lebuh Dalem","Menggala","Lingai","Kibang Pacing","Sungai Luar","Kahuripan Dalam","Cempaka Dalem","Bedaro Indah","Tri Makmur Jaya","Cempaka Jaya"]},"cases":[{"id":"KA-2019-008","kec":"Banjar Agung","kampung":"Tri Mulya Jaya","jenis":"Antar-warga","judul":"Sertifikat ganda di lahan yang sama","pihak":"Warga kampung tetangga","luas":79,"kk":7,"status":"Selesai","tahun":2019,"lat":-4.2989,"lng":105.25905},{"id":"KA-2021-029","kec":"Banjar Baru","kampung":"Jaya Makmur","jenis":"Tambak & pesisir","judul":"Sengketa kemitraan tambak udang","pihak":"Perusahaan tambak D","luas":3801,"kk":1122,"status":"Dilaporkan","tahun":2021,"lat":-4.33348,"lng":105.26058},{"id":"KA-2021-041","kec":"Banjar Margo","kampung":"Penawar Rejo","jenis":"Tambak & pesisir","judul":"Sengketa kemitraan tambak udang","pihak":"Perusahaan tambak D","luas":30,"kk":7,"status":"Dilaporkan","tahun":2021,"lat":-4.21977,"lng":105.31905},{"id":"KA-2026-014","kec":"Dente Teladas","kampung":"Bratasena Mandiri","jenis":"Tambak & pesisir","judul":"Sengketa kemitraan tambak udang","pihak":"Perusahaan tambak D","luas":2408,"kk":550,"status":"Mediasi","tahun":2026,"lat":-4.51255,"lng":105.76116},{"id":"KA-2019-028","kec":"Dente Teladas","kampung":"Bratasena Mandiri","jenis":"Kehutanan","judul":"Kebun warga masuk klaim kawasan hutan produksi","pihak":"Pengelola kawasan hutan","luas":242,"kk":13,"status":"Selesai","tahun":2019,"lat":-4.50947,"lng":105.7875},{"id":"KA-2023-034","kec":"Dente Teladas","kampung":"Kekatung","jenis":"Antar-warga","judul":"Sengketa batas antar-kampung","pihak":"Warga kampung tetangga","luas":38,"kk":6,"status":"Selesai","tahun":2023,"lat":-4.54249,"lng":105.83497},{"id":"KA-2025-033","kec":"Dente Teladas","kampung":"Kuala Teladas","jenis":"Perkebunan","judul":"Perpanjangan HGU tanpa persetujuan warga","pihak":"Perusahaan perkebunan A","luas":72,"kk":27,"status":"Mediasi","tahun":2025,"lat":-4.57399,"lng":105.85779},{"id":"KA-2024-006","kec":"Dente Teladas","kampung":"Mahabang","jenis":"Perkebunan","judul":"Tumpang tindih HGU sawit dengan kebun warga","pihak":"Perusahaan perkebunan A","luas":56,"kk":6,"status":"Selesai","tahun":2024,"lat":-4.4779,"lng":105.77939},{"id":"KA-2022-025","kec":"Dente Teladas","kampung":"Sungai Burung","jenis":"Tanah ulayat","judul":"Klaim tanah ulayat marga","pihak":"Kampung transmigrasi tetangga","luas":3439,"kk":927,"status":"Proses hukum","tahun":2022,"lat":-4.49899,"lng":105.84833},{"id":"KA-2021-002","kec":"Dente Teladas","kampung":"Way Dente","jenis":"Perkebunan","judul":"Perpanjangan HGU tanpa persetujuan warga","pihak":"Perusahaan perkebunan B","luas":46,"kk":10,"status":"Verifikasi","tahun":2021,"lat":-4.61697,"lng":105.87101},{"id":"KA-2020-019","kec":"Dente Teladas","kampung":"Way Dente","jenis":"Perkebunan","judul":"Perpanjangan HGU tanpa persetujuan warga","pihak":"Perusahaan perkebunan C","luas":431,"kk":44,"status":"Selesai","tahun":2020,"lat":-4.5832,"lng":105.86219},{"id":"KA-2026-016","kec":"Gedung Meneng","kampung":"Bakung Ilir","jenis":"Antar-warga","judul":"Sertifikat ganda di lahan yang sama","pihak":"Warga kampung tetangga","luas":569,"kk":212,"status":"Mediasi","tahun":2026,"lat":-4.53292,"lng":105.33899},{"id":"KA-2022-021","kec":"Gedung Meneng","kampung":"Bakung Ilir","jenis":"Tanah ulayat","judul":"Batas tanah adat dengan kampung transmigrasi","pihak":"Kampung transmigrasi tetangga","luas":652,"kk":147,"status":"Verifikasi","tahun":2022,"lat":-4.3839,"lng":105.47324},{"id":"KA-2024-030","kec":"Gedung Meneng","kampung":"Gedung Bandar Rahayu","jenis":"Perkebunan","judul":"Tumpang tindih HGU sawit dengan kebun warga","pihak":"Perusahaan perkebunan C","luas":2383,"kk":279,"status":"Proses hukum","tahun":2024,"lat":-4.43819,"lng":105.57179},{"id":"KA-2023-040","kec":"Gedung Meneng","kampung":"Gedung Meneng","jenis":"Perkebunan","judul":"Plasma kebun tidak direalisasikan","pihak":"Perusahaan perkebunan C","luas":1244,"kk":146,"status":"Dilaporkan","tahun":2023,"lat":-4.46836,"lng":105.35628},{"id":"KA-2021-031","kec":"Gedung Meneng","kampung":"Gunung Tapa","jenis":"Kehutanan","judul":"Kebun warga masuk klaim kawasan hutan produksi","pihak":"Pengelola kawasan hutan","luas":3866,"kk":1072,"status":"Mediasi","tahun":2021,"lat":-4.32079,"lng":105.40275},{"id":"KA-2025-050","kec":"Gedung Meneng","kampung":"Gunung Tapa Tengah","jenis":"Perkebunan","judul":"Plasma kebun tidak direalisasikan","pihak":"Perusahaan perkebunan B","luas":955,"kk":258,"status":"Mediasi","tahun":2025,"lat":-4.50176,"lng":105.57716},{"id":"KA-2025-036","kec":"Gedung Meneng","kampung":"Gunung Tapa Udik","jenis":"Perkebunan","judul":"Tumpang tindih HGU sawit dengan kebun warga","pihak":"Perusahaan perkebunan A","luas":210,"kk":20,"status":"Selesai","tahun":2025,"lat":-4.45821,"lng":105.35778},{"id":"KA-2018-011","kec":"Menggala","kampung":"Astra Ksetra","jenis":"Antar-warga","judul":"Sengketa batas antar-kampung","pihak":"Warga kampung tetangga","luas":888,"kk":81,"status":"Mediasi","tahun":2018,"lat":-4.51336,"lng":105.19575},{"id":"KA-2021-044","kec":"Menggala","kampung":"Astra Ksetra","jenis":"Perkebunan","judul":"Klaim lahan di dalam HGU perkebunan tebu","pihak":"Perusahaan perkebunan C","luas":102,"kk":7,"status":"Verifikasi","tahun":2021,"lat":-4.48644,"lng":105.22809},{"id":"KA-2020-003","kec":"Menggala","kampung":"Bujung Tenuk","jenis":"Antar-warga","judul":"Sengketa batas antar-kampung","pihak":"Warga kampung tetangga","luas":378,"kk":115,"status":"Proses hukum","tahun":2020,"lat":-4.59145,"lng":105.22409},{"id":"KA-2024-032","kec":"Menggala","kampung":"Menggala Kota","jenis":"Tanah ulayat","judul":"Batas tanah adat dengan kampung transmigrasi","pihak":"Kampung transmigrasi tetangga","luas":64,"kk":14,"status":"Dilaporkan","tahun":2024,"lat":-4.55567,"lng":105.21985},{"id":"KA-2024-007","kec":"Menggala","kampung":"Ujung Gunung","jenis":"Kehutanan","judul":"Kebun warga masuk klaim kawasan hutan produksi","pihak":"Pengelola kawasan hutan","luas":188,"kk":48,"status":"Dilaporkan","tahun":2024,"lat":-4.62157,"lng":105.23084},{"id":"KA-2024-004","kec":"Menggala","kampung":"Ujung Gunung Ilir","jenis":"Perkebunan","judul":"Perpanjangan HGU tanpa persetujuan warga","pihak":"Perusahaan perkebunan C","luas":477,"kk":80,"status":"Dilaporkan","tahun":2024,"lat":-4.44907,"lng":105.22057},{"id":"KA-2021-005","kec":"Menggala Timur","kampung":"Bedaro Indah","jenis":"Perkebunan","judul":"Perpanjangan HGU tanpa persetujuan warga","pihak":"Perusahaan perkebunan C","luas":208,"kk":16,"status":"Proses hukum","tahun":2021,"lat":-4.39262,"lng":105.32025},{"id":"KA-2024-042","kec":"Menggala Timur","kampung":"Cempaka Dalem","jenis":"Tambak & pesisir","judul":"Akses warga ke sungai dan pesisir ditutup","pihak":"Perusahaan tambak D","luas":34,"kk":9,"status":"Dilaporkan","tahun":2024,"lat":-4.39394,"lng":105.29801},{"id":"KA-2022-039","kec":"Menggala Timur","kampung":"Cempaka Jaya","jenis":"Perkebunan","judul":"Tumpang tindih HGU sawit dengan kebun warga","pihak":"Perusahaan perkebunan B","luas":19,"kk":3,"status":"Proses hukum","tahun":2022,"lat":-4.42191,"lng":105.2563},{"id":"KA-2023-037","kec":"Menggala Timur","kampung":"Kibang Pacing","jenis":"Tanah ulayat","judul":"Batas tanah adat dengan kampung transmigrasi","pihak":"Kampung transmigrasi tetangga","luas":389,"kk":121,"status":"Mediasi","tahun":2023,"lat":-4.41412,"lng":105.31954},{"id":"KA-2025-015","kec":"Menggala Timur","kampung":"Menggala","jenis":"Perkebunan","judul":"Perpanjangan HGU tanpa persetujuan warga","pihak":"Perusahaan perkebunan C","luas":371,"kk":24,"status":"Proses hukum","tahun":2025,"lat":-4.38782,"lng":105.33402},{"id":"KA-2026-009","kec":"Menggala Timur","kampung":"Sungai Luar","jenis":"Perkebunan","judul":"Plasma kebun tidak direalisasikan","pihak":"Perusahaan perkebunan A","luas":61,"kk":17,"status":"Mediasi","tahun":2026,"lat":-4.4376,"lng":105.3043},{"id":"KA-2018-026","kec":"Menggala Timur","kampung":"Tri Makmur Jaya","jenis":"Kehutanan","judul":"Kebun warga masuk klaim kawasan hutan produksi","pihak":"Pengelola kawasan hutan","luas":56,"kk":17,"status":"Mediasi","tahun":2018,"lat":-4.38421,"lng":105.36363},{"id":"KA-2019-012","kec":"Penawar Aji","kampung":"Gedung Rejo Sakti","jenis":"Tambak & pesisir","judul":"Akses warga ke sungai dan pesisir ditutup","pihak":"Perusahaan tambak D","luas":146,"kk":48,"status":"Proses hukum","tahun":2019,"lat":-4.24211,"lng":105.47853},{"id":"KA-2018-018","kec":"Penawar Aji","kampung":"Pasar Batang","jenis":"Antar-warga","judul":"Sengketa batas antar-kampung","pihak":"Warga kampung tetangga","luas":43,"kk":16,"status":"Verifikasi","tahun":2018,"lat":-4.29369,"lng":105.49092},{"id":"KA-2025-049","kec":"Penawar Tama","kampung":"Sido Mulyo","jenis":"Infrastruktur","judul":"Pembebasan lahan saluran irigasi","pihak":"Pelaksana proyek irigasi","luas":558,"kk":148,"status":"Dilaporkan","tahun":2025,"lat":-4.17169,"lng":105.40846},{"id":"KA-2020-013","kec":"Penawar Tama","kampung":"Sidodadi","jenis":"Tambak & pesisir","judul":"Sengketa kemitraan tambak udang","pihak":"Perusahaan tambak D","luas":509,"kk":63,"status":"Mediasi","tahun":2020,"lat":-4.18177,"lng":105.45681},{"id":"KA-2021-045","kec":"Penawar Tama","kampung":"Tri Tunggal Jaya","jenis":"Infrastruktur","judul":"Ganti rugi pembebasan lahan jalan tol","pihak":"Pelaksana proyek irigasi","luas":2208,"kk":278,"status":"Mediasi","tahun":2021,"lat":-4.15172,"lng":105.38418},{"id":"KA-2025-038","kec":"Penawar Tama","kampung":"Trikarya","jenis":"Tambak & pesisir","judul":"Akses warga ke sungai dan pesisir ditutup","pihak":"Perusahaan tambak D","luas":14,"kk":4,"status":"Dilaporkan","tahun":2025,"lat":-4.194,"lng":105.39132},{"id":"KA-2025-022","kec":"Rawa Jitu Selatan","kampung":"Bumi Ratu","jenis":"Tambak & pesisir","judul":"Sengketa kemitraan tambak udang","pihak":"Perusahaan tambak D","luas":71,"kk":27,"status":"Mediasi","tahun":2025,"lat":-4.24807,"lng":105.74422},{"id":"KA-2019-001","kec":"Rawa Jitu Timur","kampung":"Bumi Dipasena Abadi","jenis":"Tambak & pesisir","judul":"Sengketa kemitraan tambak udang","pihak":"Perusahaan tambak D","luas":810,"kk":152,"status":"Selesai","tahun":2019,"lat":-4.16196,"lng":105.79868},{"id":"KA-2021-010","kec":"Rawa Jitu Timur","kampung":"Bumi Dipasena Abadi","jenis":"Tambak & pesisir","judul":"Akses warga ke sungai dan pesisir ditutup","pihak":"Perusahaan tambak D","luas":95,"kk":20,"status":"Mediasi","tahun":2021,"lat":-4.1689,"lng":105.79619},{"id":"KA-2025-048","kec":"Rawa Jitu Timur","kampung":"Bumi Dipasena Agung","jenis":"Tambak & pesisir","judul":"Sengketa kemitraan tambak udang","pihak":"Perusahaan tambak D","luas":1042,"kk":166,"status":"Mediasi","tahun":2025,"lat":-4.29806,"lng":105.7918},{"id":"KA-2021-020","kec":"Rawa Jitu Timur","kampung":"Bumi Dipasena Makmur","jenis":"Tambak & pesisir","judul":"Akses warga ke sungai dan pesisir ditutup","pihak":"Perusahaan tambak D","luas":1753,"kk":343,"status":"Dilaporkan","tahun":2021,"lat":-4.22645,"lng":105.78158},{"id":"KA-2025-035","kec":"Rawa Jitu Timur","kampung":"Bumi Dipasena Mulya","jenis":"Infrastruktur","judul":"Ganti rugi pembebasan lahan jalan tol","pihak":"Pelaksana proyek irigasi","luas":546,"kk":74,"status":"Dilaporkan","tahun":2025,"lat":-4.29589,"lng":105.80378},{"id":"KA-2023-043","kec":"Rawa Jitu Timur","kampung":"Bumi Dipasena Mulya","jenis":"Tambak & pesisir","judul":"Sengketa kemitraan tambak udang","pihak":"Perusahaan tambak D","luas":3327,"kk":395,"status":"Mediasi","tahun":2023,"lat":-4.23873,"lng":105.78698},{"id":"KA-2018-046","kec":"Rawa Jitu Timur","kampung":"Bumi Dipasena Mulya","jenis":"Tambak & pesisir","judul":"Penguasaan lahan tambak eks-inti plasma","pihak":"Perusahaan tambak D","luas":2149,"kk":692,"status":"Mediasi","tahun":2018,"lat":-4.14515,"lng":105.77449},{"id":"KA-2018-047","kec":"Rawa Jitu Timur","kampung":"Bumi Dipasena Sejahtera","jenis":"Tambak & pesisir","judul":"Sengketa kemitraan tambak udang","pihak":"Perusahaan tambak D","luas":2119,"kk":684,"status":"Dilaporkan","tahun":2018,"lat":-4.27653,"lng":105.801},{"id":"KA-2020-023","kec":"Rawa Jitu Timur","kampung":"Bumi Dipasena Utama","jenis":"Tambak & pesisir","judul":"Penguasaan lahan tambak eks-inti plasma","pihak":"Perusahaan tambak D","luas":1718,"kk":280,"status":"Verifikasi","tahun":2020,"lat":-4.27031,"lng":105.78497},{"id":"KA-2026-024","kec":"Rawa Jitu Timur","kampung":"Bumi Dipasena Utama","jenis":"Tambak & pesisir","judul":"Penguasaan lahan tambak eks-inti plasma","pihak":"Perusahaan tambak D","luas":23,"kk":3,"status":"Mediasi","tahun":2026,"lat":-4.26583,"lng":105.7942},{"id":"KA-2024-017","kec":"Rawa Jitu Timur","kampung":"Bumi Sentosa","jenis":"Tambak & pesisir","judul":"Sengketa kemitraan tambak udang","pihak":"Perusahaan tambak D","luas":55,"kk":20,"status":"Dilaporkan","tahun":2024,"lat":-4.20788,"lng":105.78736},{"id":"KA-2022-027","kec":"Rawa Pitu","kampung":"Duto Yoso Mulyo","jenis":"Tambak & pesisir","judul":"Akses warga ke sungai dan pesisir ditutup","pihak":"Perusahaan tambak D","luas":2251,"kk":190,"status":"Mediasi","tahun":2022,"lat":-4.33949,"lng":105.61381}]};
+const LAMPUNG = {"type":"FeatureCollection","features":[{"type":"Feature","properties":{"nama":"Tanggamus"},"geometry":{"type":"Polygon","coordinates":[[[105.1947,-5.7949],[105.1464,-5.7903],[105.0814,-5.7125],[105.0781,-5.6611],[104.9931,-5.5819],[104.8914,-5.55],[104.9125,-5.429],[104.8682,-5.3781],[104.8553,-5.336],[104.8107,-5.3005],[104.7802,-5.2362],[104.7722,-5.1787],[104.7927,-5.1569],[104.7521,-5.1269],[104.701,-5.1555],[104.6518,-5.1325],[104.5943,-5.1321],[104.5476,-5.0941],[104.4857,-5.1391],[104.374,-5.1995],[104.3723,-5.2678],[104.3996,-5.3017],[104.374,-5.3293],[104.3158,-5.3542],[104.4202,-5.4553],[104.431,-5.5068],[104.4788,-5.5398],[104.5079,-5.6117],[104.5682,-5.6204],[104.629,-5.6942],[104.6155,-5.7419],[104.5886,-5.7545],[104.6177,-5.8013],[104.6633,-5.9154],[104.6586,-5.9364],[104.7295,-5.9327],[104.6979,-5.8722],[104.7108,-5.8331],[104.6445,-5.7433],[104.6481,-5.7007],[104.5768,-5.616],[104.5329,-5.5461],[104.5587,-5.514],[104.6041,-5.4961],[104.7085,-5.5218],[104.728,-5.5583],[104.7775,-5.6055],[104.8283,-5.6211],[104.9279,-5.6961],[105.0336,-5.7317],[105.0887,-5.7746],[105.1235,-5.7781],[105.1494,-5.809],[105.1947,-5.7949]]]}},{"type":"Feature","properties":{"nama":"Lampung Timur"},"geometry":{"type":"Polygon","coordinates":[[[105.2818,-5.1756],[105.2877,-5.2022],[105.3427,-5.2339],[105.389,-5.2074],[105.4496,-5.2513],[105.4447,-5.3049],[105.4837,-5.303],[105.5416,-5.34],[105.5232,-5.373],[105.5267,-5.449],[105.5897,-5.4575],[105.6021,-5.4867],[105.6533,-5.4933],[105.6603,-5.5535],[105.765,-5.6188],[105.8182,-5.5754],[105.8238,-5.5161],[105.8177,-5.3516],[105.8223,-5.3152],[105.8643,-5.2552],[105.8568,-5.0732],[105.8663,-4.9878],[105.9004,-4.9232],[105.8749,-4.8833],[105.8614,-4.8169],[105.878,-4.6823],[105.8166,-4.65],[105.7995,-4.7546],[105.759,-4.7318],[105.6814,-4.7506],[105.6492,-4.7957],[105.6377,-4.8508],[105.5838,-4.8832],[105.4939,-4.8985],[105.4269,-4.8915],[105.401,-4.9163],[105.4099,-4.9548],[105.3327,-4.9783],[105.3166,-5.0545],[105.3491,-5.1085],[105.2818,-5.1756]]]}},{"type":"Feature","properties":{"nama":"Mesuji"},"geometry":{"type":"Polygon","coordinates":[[[105.0501,-4.1411],[105.0667,-4.2139],[105.1349,-4.2131],[105.2127,-4.1757],[105.2322,-4.1907],[105.2761,-4.1845],[105.3122,-4.1568],[105.3632,-4.1591],[105.366,-4.1296],[105.4247,-4.1221],[105.4225,-4.1625],[105.467,-4.1624],[105.5059,-4.1385],[105.5297,-4.1659],[105.6048,-4.1959],[105.7198,-4.1855],[105.7547,-4.1949],[105.7602,-4.1372],[105.698,-4.125],[105.6518,-4.0871],[105.6248,-4.0393],[105.6304,-4.0026],[105.611,-3.9649],[105.5625,-3.9284],[105.5727,-3.8993],[105.5125,-3.8713],[105.482,-3.8226],[105.4302,-3.8224],[105.4113,-3.7766],[105.3551,-3.7942],[105.3425,-3.7314],[105.3188,-3.7326],[105.2776,-3.8764],[105.2553,-3.9004],[105.2056,-3.8908],[105.1427,-3.933],[105.1353,-3.9877],[105.1054,-4.0247],[105.0501,-4.1411]]]}},{"type":"Feature","properties":{"nama":"Lampung Utara"},"geometry":{"type":"Polygon","coordinates":[[[104.5905,-5.0693],[104.6282,-5.0887],[104.6871,-5.0825],[104.7671,-5.0361],[104.7996,-4.9854],[104.8379,-4.9752],[104.8872,-4.9897],[104.9324,-4.9196],[104.9643,-4.9135],[104.9964,-4.9494],[105.0388,-4.9601],[105.0581,-4.8742],[105.1237,-4.7576],[105.1254,-4.7262],[105.069,-4.6968],[105.0164,-4.6515],[104.988,-4.5885],[104.9807,-4.535],[104.9263,-4.5154],[104.8889,-4.5234],[104.8391,-4.5044],[104.7016,-4.5532],[104.6937,-4.6042],[104.6439,-4.6344],[104.6137,-4.6714],[104.6339,-4.7056],[104.6236,-4.7388],[104.6447,-4.7809],[104.6221,-4.8224],[104.554,-4.8435],[104.4938,-4.9765],[104.5016,-5.018],[104.5676,-5.0223],[104.5905,-5.0693]]]}},{"type":"Feature","properties":{"nama":"Tulang Bawang"},"geometry":{"type":"Polygon","coordinates":[[[105.1641,-4.5306],[105.2121,-4.6354],[105.2621,-4.6352],[105.3821,-4.5168],[105.4516,-4.4926],[105.52,-4.497],[105.5336,-4.5203],[105.6202,-4.5181],[105.6938,-4.4912],[105.7133,-4.5312],[105.754,-4.5228],[105.8035,-4.5809],[105.7808,-4.6326],[105.878,-4.6823],[105.89,-4.628],[105.8833,-4.5827],[105.9055,-4.5492],[105.89,-4.4383],[105.8506,-4.4033],[105.8142,-4.3002],[105.8257,-4.1955],[105.8214,-4.1572],[105.809,-4.1242],[105.7602,-4.1372],[105.7547,-4.1949],[105.7198,-4.1855],[105.6048,-4.1959],[105.5297,-4.1659],[105.5059,-4.1385],[105.467,-4.1624],[105.4225,-4.1625],[105.4247,-4.1221],[105.366,-4.1296],[105.3632,-4.1591],[105.3122,-4.1568],[105.2761,-4.1845],[105.2322,-4.1907],[105.1887,-4.2422],[105.1823,-4.3011],[105.2303,-4.4132],[105.203,-4.4286],[105.1641,-4.5306]]]}},{"type":"Feature","properties":{"nama":"Pesawaran"},"geometry":{"type":"Polygon","coordinates":[[[105.1947,-5.7949],[105.1556,-5.7508],[105.1983,-5.7176],[105.2018,-5.6565],[105.1674,-5.6062],[105.2031,-5.5771],[105.2527,-5.5626],[105.2515,-5.4902],[105.1831,-5.4492],[105.1784,-5.4065],[105.2114,-5.3698],[105.1414,-5.3128],[105.1385,-5.2616],[105.1644,-5.2451],[105.1734,-5.1948],[105.2582,-5.179],[105.1818,-5.1221],[105.1377,-5.164],[105.083,-5.1424],[105.0409,-5.185],[105.049,-5.2065],[105.0745,-5.2255],[105.0367,-5.2765],[105.0633,-5.3208],[105.0748,-5.3934],[105.0392,-5.3862],[104.9643,-5.4365],[104.9344,-5.4866],[104.9672,-5.5538],[104.9629,-5.5756],[104.9931,-5.5819],[105.0781,-5.6611],[105.0814,-5.7125],[105.1464,-5.7903],[105.1947,-5.7949]]]}},{"type":"Feature","properties":{"nama":"Lampung Barat"},"geometry":{"type":"Polygon","coordinates":[[[104.3158,-5.3542],[104.374,-5.3293],[104.3996,-5.3017],[104.3723,-5.2678],[104.374,-5.1995],[104.4857,-5.1391],[104.5905,-5.0693],[104.5676,-5.0223],[104.5016,-5.018],[104.4938,-4.9765],[104.5096,-4.9429],[104.4445,-4.9442],[104.412,-4.864],[104.3395,-4.8672],[104.2872,-4.8556],[104.2634,-4.8812],[104.1913,-4.863],[104.1744,-4.9058],[104.1216,-4.9242],[104.0719,-4.9039],[103.9616,-4.9105],[103.9356,-4.8846],[103.8638,-4.9174],[103.8557,-4.8919],[103.8123,-4.8918],[103.8316,-4.9431],[103.8923,-4.9719],[103.9726,-4.9691],[104.0048,-5.0063],[104.0238,-5.092],[104.0667,-5.1013],[104.0852,-5.1429],[104.1525,-5.192],[104.2226,-5.2181],[104.291,-5.3317],[104.3158,-5.3542]]]}},{"type":"Feature","properties":{"nama":"Kota Metro"},"geometry":{"type":"Polygon","coordinates":[[[105.2868,-5.1708],[105.3491,-5.1085],[105.3166,-5.0545],[105.2797,-5.083],[105.2898,-5.1079],[105.2682,-5.1526],[105.2868,-5.1708]]]}},{"type":"Feature","properties":{"nama":"Pesisir Barat"},"geometry":{"type":"Polygon","coordinates":[[[104.6586,-5.9364],[104.6633,-5.9154],[104.6177,-5.8013],[104.5886,-5.7545],[104.6155,-5.7419],[104.629,-5.6942],[104.5682,-5.6204],[104.5079,-5.6117],[104.4788,-5.5398],[104.431,-5.5068],[104.4202,-5.4553],[104.291,-5.3317],[104.2226,-5.2181],[104.1525,-5.192],[104.0852,-5.1429],[104.0667,-5.1013],[104.0238,-5.092],[104.0048,-5.0063],[103.9726,-4.9691],[103.8923,-4.9719],[103.8316,-4.9431],[103.8123,-4.8918],[103.8557,-4.8919],[103.8695,-4.8564],[103.8263,-4.8017],[103.7905,-4.779],[103.7311,-4.7993],[103.6693,-4.8493],[103.596,-4.9224],[103.6396,-4.9327],[103.6587,-4.9664],[103.711,-4.9631],[103.7697,-5.0301],[103.8389,-5.0661],[103.868,-5.1107],[103.91,-5.126],[103.9361,-5.1718],[103.9066,-5.2086],[103.9866,-5.258],[104.0557,-5.3764],[104.1199,-5.4571],[104.1777,-5.482],[104.3114,-5.5914],[104.3027,-5.6419],[104.38,-5.6804],[104.4867,-5.7968],[104.5625,-5.8636],[104.5926,-5.9381],[104.6586,-5.9364]]]}},{"type":"Feature","properties":{"nama":"Pringsewu"},"geometry":{"type":"Polygon","coordinates":[[[104.9629,-5.5756],[104.9672,-5.5538],[104.9344,-5.4866],[104.9643,-5.4365],[105.0392,-5.3862],[105.0748,-5.3934],[105.0633,-5.3208],[105.0367,-5.2765],[105.0745,-5.2255],[105.049,-5.2065],[104.9422,-5.2612],[104.8718,-5.2327],[104.8613,-5.2018],[104.8221,-5.1963],[104.7927,-5.1569],[104.7722,-5.1787],[104.7802,-5.2362],[104.8107,-5.3005],[104.8553,-5.336],[104.8682,-5.3781],[104.9125,-5.429],[104.8914,-5.55],[104.9629,-5.5756]]]}},{"type":"Feature","properties":{"nama":"Lampung Selatan"},"geometry":{"type":"Polygon","coordinates":[[[105.3451,-5.5183],[105.4089,-5.6221],[105.4979,-5.6689],[105.5344,-5.6712],[105.5896,-5.7353],[105.5853,-5.8067],[105.6046,-5.8305],[105.6744,-5.8376],[105.7522,-5.8731],[105.7897,-5.8073],[105.809,-5.6887],[105.8182,-5.5754],[105.765,-5.6188],[105.6603,-5.5535],[105.6533,-5.4933],[105.6021,-5.4867],[105.5897,-5.4575],[105.5267,-5.449],[105.5232,-5.373],[105.5416,-5.34],[105.4837,-5.303],[105.4447,-5.3049],[105.4496,-5.2513],[105.389,-5.2074],[105.3427,-5.2339],[105.2877,-5.2022],[105.2818,-5.1756],[105.1734,-5.1948],[105.1644,-5.2451],[105.1385,-5.2616],[105.1414,-5.3128],[105.2114,-5.3698],[105.2495,-5.3372],[105.3393,-5.4145],[105.3272,-5.4507],[105.3451,-5.5183]]]}},{"type":"Feature","properties":{"nama":"Lampung Tengah"},"geometry":{"type":"Polygon","coordinates":[[[104.7927,-5.1569],[104.8221,-5.1963],[104.8613,-5.2018],[104.8718,-5.2327],[104.9422,-5.2612],[105.049,-5.2065],[105.0409,-5.185],[105.083,-5.1424],[105.1377,-5.164],[105.1818,-5.1221],[105.2582,-5.179],[105.2818,-5.1756],[105.2868,-5.1708],[105.2682,-5.1526],[105.2898,-5.1079],[105.2797,-5.083],[105.3166,-5.0545],[105.3327,-4.9783],[105.4099,-4.9548],[105.401,-4.9163],[105.4269,-4.8915],[105.4939,-4.8985],[105.5838,-4.8832],[105.6377,-4.8508],[105.6492,-4.7957],[105.6814,-4.7506],[105.759,-4.7318],[105.7995,-4.7546],[105.8166,-4.65],[105.7808,-4.6326],[105.8035,-4.5809],[105.754,-4.5228],[105.7133,-4.5312],[105.6938,-4.4912],[105.6202,-4.5181],[105.5336,-4.5203],[105.52,-4.497],[105.4516,-4.4926],[105.3821,-4.5168],[105.2621,-4.6352],[105.2121,-4.6354],[105.196,-4.5943],[105.1815,-4.635],[105.1254,-4.7262],[105.1237,-4.7576],[105.0581,-4.8742],[105.0388,-4.9601],[104.9964,-4.9494],[104.9643,-4.9135],[104.9324,-4.9196],[104.8872,-4.9897],[104.8379,-4.9752],[104.7996,-4.9854],[104.7671,-5.0361],[104.6871,-5.0825],[104.6282,-5.0887],[104.5905,-5.0693],[104.5476,-5.0941],[104.5943,-5.1321],[104.6518,-5.1325],[104.701,-5.1555],[104.7521,-5.1269],[104.7927,-5.1569]]]}},{"type":"Feature","properties":{"nama":"Tulang Bawang Barat"},"geometry":{"type":"Polygon","coordinates":[[[105.1254,-4.7262],[105.1815,-4.635],[105.196,-4.5943],[105.1641,-4.5306],[105.203,-4.4286],[105.2303,-4.4132],[105.1823,-4.3011],[105.1887,-4.2422],[105.2322,-4.1907],[105.2127,-4.1757],[105.1349,-4.2131],[105.0667,-4.2139],[105.0501,-4.1411],[105.0027,-4.1771],[104.9462,-4.1921],[104.9544,-4.2488],[104.9856,-4.257],[104.9983,-4.3072],[104.9805,-4.3851],[105.0501,-4.4037],[105.0701,-4.4364],[105.0169,-4.4656],[104.9856,-4.4461],[104.9263,-4.5154],[104.9807,-4.535],[104.988,-4.5885],[105.0164,-4.6515],[105.069,-4.6968],[105.1254,-4.7262]]]}},{"type":"Feature","properties":{"nama":"Kota Bandar Lampung"},"geometry":{"type":"Polygon","coordinates":[[[105.3451,-5.5183],[105.3272,-5.4507],[105.3393,-5.4145],[105.2495,-5.3372],[105.1784,-5.4065],[105.1831,-5.4492],[105.2515,-5.4902],[105.2908,-5.4468],[105.3451,-5.5183]]]}},{"type":"Feature","properties":{"nama":"Way Kanan"},"geometry":{"type":"Polygon","coordinates":[[[104.5096,-4.9429],[104.554,-4.8435],[104.6221,-4.8224],[104.6447,-4.7809],[104.6236,-4.7388],[104.6339,-4.7056],[104.6137,-4.6714],[104.6439,-4.6344],[104.6937,-4.6042],[104.7016,-4.5532],[104.8391,-4.5044],[104.8889,-4.5234],[104.9263,-4.5154],[104.9856,-4.4461],[105.0169,-4.4656],[105.0701,-4.4364],[105.0501,-4.4037],[104.9805,-4.3851],[104.9983,-4.3072],[104.9856,-4.257],[104.9544,-4.2488],[104.9462,-4.1921],[104.9061,-4.201],[104.8594,-4.2392],[104.7925,-4.2666],[104.7478,-4.2478],[104.7064,-4.2593],[104.6212,-4.2256],[104.5248,-4.2643],[104.4716,-4.312],[104.4499,-4.2984],[104.3475,-4.4002],[104.3218,-4.4583],[104.3408,-4.602],[104.2993,-4.644],[104.3125,-4.7788],[104.3405,-4.8227],[104.3395,-4.8672],[104.412,-4.864],[104.4445,-4.9442],[104.5096,-4.9429]]]}}]};
+const STATUS = [
+  {k:'Dilaporkan',v:'--st-lapor'},{k:'Verifikasi',v:'--st-verif'},{k:'Mediasi',v:'--st-mediasi'},
+  {k:'Proses hukum',v:'--st-hukum'},{k:'Selesai',v:'--st-selesai'}];
+const JENIS = ['Perkebunan','Tambak & pesisir','Kehutanan','Tanah ulayat','Infrastruktur','Antar-warga'];
+const STORE_KEY = 'ka-tuba-local-cases-v1';
+const fmt = n => n.toLocaleString('id-ID');
+const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const statusVar = k => (STATUS.find(s => s.k === k) || STATUS[0]).v;
+
+function loadLocal(){ try { return JSON.parse(localStorage.getItem(STORE_KEY) || '[]'); } catch(e){ return []; } }
+function saveLocal(list){ try { localStorage.setItem(STORE_KEY, JSON.stringify(list)); return true; } catch(e){ return false; } }
+
+const state = {
+  cases: BUNDLE.cases.concat(loadLocal().map(c => ({...c, local:true}))),
+  filter: {jenis:'', status:'', tahun:''},
+  level: 'kab',      // 'prov' | 'kab' | 'kec'
+  kec: null,
+  caseId: null,
+  placing: false, draft: null
+};
+
+/* ---------- map ---------- */
+const map = L.map('map', {zoomSnap:0.25, minZoom:7, maxZoom:15, attributionControl:true, zoomControl:true});
+map.attributionControl.setPrefix(false);
+map.attributionControl.addAttribution('Batas © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>, BIG');
+
+const provLayer = L.geoJSON(LAMPUNG, {
+  style: f => ({color: css('--land-line'), weight: 1, fillColor: css('--land'), fillOpacity: f.properties.nama === 'Tulang Bawang' ? 0 : 1}),
+  onEachFeature: (f, l) => {
+    if (f.properties.nama === 'Tulang Bawang') { l.on('click', () => goKab()); return; }
+    l.bindTooltip(`${esc(f.properties.nama)} · belum ada data`, {sticky:true, direction:'top'});
+  }
+}).addTo(map);
+const basemaps = {
+  'Polos': L.layerGroup(),
+  'OpenStreetMap': L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom: 19, attribution: '© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'}),
+  'Citra satelit': L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {maxZoom: 18, attribution: 'Citra © Esri, Maxar, Earthstar Geographics'})
+};
+basemaps['Polos'].addTo(map);
+L.control.layers(basemaps, null, {collapsed: window.matchMedia('(max-width:860px)').matches, position: 'topright'}).addTo(map);
+map.on('baselayerchange', e => {
+  const plain = e.name === 'Polos';
+  provLayer.setStyle(f => ({fillOpacity: f.properties.nama === 'Tulang Bawang' ? 0 : (plain ? 1 : 0.35)}));
+  document.documentElement.classList.toggle('has-basemap', !plain);
+  styleKec();
+});
+
+const tbFeature = LAMPUNG.features.find(f => f.properties.nama === 'Tulang Bawang');
+const tbBounds = L.geoJSON(tbFeature).getBounds();
+const provBounds = provLayer.getBounds();
+
+let kecLayer, labelLayer = L.layerGroup().addTo(map), caseLayer = L.layerGroup().addTo(map), tbBadge = null, draftMarker = null;
+const kecByName = {};
+
+function filtered(){
+  const f = state.filter;
+  return state.cases.filter(c => (!f.jenis || c.jenis === f.jenis) && (!f.status || c.status === f.status) && (!f.tahun || c.tahun >= +f.tahun));
+}
+function countsByKec(list){
+  const m = {}; BUNDLE.kec.features.forEach(f => m[f.properties.nama] = 0);
+  list.forEach(c => m[c.kec] = (m[c.kec] || 0) + 1); return m;
+}
+function rampColor(n, max){
+  if (!n) return css('--r-empty');
+  const steps = ['--r0','--r1','--r2','--r3','--r4'];
+  const i = Math.min(4, Math.floor((n / Math.max(max,1)) * 4.999));
+  return css(steps[i]);
+}
+
+function drawKec(){
+  const list = filtered(), counts = countsByKec(list);
+  const max = Math.max(1, ...Object.values(counts));
+  if (!kecLayer){
+    kecLayer = L.geoJSON(BUNDLE.kec, {
+      onEachFeature: (f, l) => {
+        kecByName[f.properties.nama] = l;
+        l.on('click', e => { if (state.placing) return placeAt(e.latlng); goKec(f.properties.nama); });
+        l.on('mouseover', () => l.setStyle({weight: 2.5}));
+        l.on('mouseout', () => styleKec());
+      }
+    }).addTo(map);
+  }
+  kecLayer._counts = counts; kecLayer._max = max;
+  styleKec();
+  labelLayer.clearLayers();
+  const showLabels = state.level !== 'prov';
+  if (showLabels){
+    BUNDLE.kec.features.forEach(f => {
+      const n = counts[f.properties.nama], name = f.properties.nama;
+      const hide = state.level === 'kec' && name !== state.kec;
+      if (hide) return;
+      L.marker(f.properties.lp, {interactive:true, keyboard:true, title:`Buka Kec. ${name} (${n} kasus)`, icon: L.divIcon({className:'kec-label', iconSize:[0,0],
+        html:`<div><b class="${n ? '' : 'z'}">${state.level === 'kec' ? n + ' kasus' : n}</b><em>${esc(name)}</em></div>`})})
+        .on('click', () => { if (state.placing) return; if (state.kec === name) openKecPopup(name); else goKec(name); })
+        .addTo(labelLayer);
+    });
+  }
+  if (tbBadge) { map.removeLayer(tbBadge); tbBadge = null; }
+  if (state.level === 'prov'){
+    tbBadge = L.marker(tbBounds.getCenter(), {icon: L.divIcon({className:'tb-badge', iconSize:[0,0],
+      html:`<div>${list.length} konflik<small>Tulang Bawang · klik untuk buka</small></div>`})}).on('click', goKab).addTo(map);
+  }
+  drawCases(list);
+}
+function styleKec(){
+  if (!kecLayer) return;
+  const counts = kecLayer._counts, max = kecLayer._max;
+  kecLayer.eachLayer(l => {
+    const name = l.feature.properties.nama, sel = state.kec === name;
+    const dim = state.level === 'kec' && !sel;
+    l.setStyle({color: sel ? css('--ink') : css('--surface'), weight: sel ? 2.5 : 1.2,
+      fillColor: rampColor(counts[name], max), fillOpacity: (dim ? 0.35 : (state.level === 'prov' ? 0.75 : 0.9)) * (document.documentElement.classList.contains('has-basemap') ? 0.6 : 1)});
+  });
+}
+function drawCases(list){
+  caseLayer.clearLayers();
+  const showAll = map.getZoom() >= 10.5 && state.level !== 'prov';
+  const pts = state.level === 'kec' ? list.filter(c => c.kec === state.kec) : (showAll ? list : []);
+  pts.forEach(c => {
+    const selected = c.id === state.caseId;
+    const m = L.circleMarker([c.lat, c.lng], {radius: (selected ? 9 : 6.5) + (isNarrow() ? 2.5 : 0), weight: selected ? 3 : 1.5,
+      color: css('--surface'), fillColor: css(statusVar(c.status)), fillOpacity: 1})
+      .bindPopup(popupHtml(c), {maxWidth: 280})
+      .on('click', () => { state.caseId = c.id; renderPanel(); });
+    m._caseId = c.id;
+    m.addTo(caseLayer);
+  });
+}
+function popupHtml(c){
+  return `<div class="pop"><span class="id" style="font-family:var(--f-mono);font-size:11px;color:var(--muted)">${esc(c.id)}</span>
+  <h4>${esc(c.judul)}</h4>
+  <span class="pill"><i class="dot" style="background:var(${statusVar(c.status)})"></i>${esc(c.status)}</span>
+  <dl><dt>Lokasi</dt><dd>Kp. ${esc(c.kampung)}, Kec. ${esc(c.kec)}</dd>
+  <dt>Jenis</dt><dd>${esc(c.jenis)}</dd><dt>Pihak</dt><dd>Warga vs ${esc(c.pihak)}</dd>
+  <dt>Luas</dt><dd>${fmt(c.luas)} ha</dd><dt>Terdampak</dt><dd>${fmt(c.kk)} KK</dd><dt>Sejak</dt><dd>${c.tahun}</dd></dl></div>`;
+}
+const isNarrow = () => window.matchMedia('(max-width:860px)').matches;
+const mapEl = document.getElementById('map');
+function syncZoomClass(){ mapEl.classList.toggle('lowzoom', map.getZoom() < 10.4); }
+map.on('zoomend', () => { syncZoomClass(); drawCases(filtered()); });
+let chipEl = null;
+function renderChip(){
+  if (chipEl) { chipEl.remove(); chipEl = null; }
+  if (!isNarrow() || state.level !== 'kec' || state.draft || state.placing) return;
+  const n = filtered().filter(c => c.kec === state.kec).length;
+  chipEl = document.createElement('button'); chipEl.type = 'button'; chipEl.className = 'map-chip';
+  chipEl.textContent = `Lihat ${n} kasus ↓`;
+  L.DomEvent.disableClickPropagation(chipEl);
+  chipEl.onclick = () => document.getElementById('panel').scrollIntoView({behavior:'smooth', block:'start'});
+  mapEl.appendChild(chipEl);
+}
+const toMap = document.createElement('button'); toMap.type = 'button'; toMap.className = 'to-map'; toMap.textContent = '↑ Peta'; toMap.hidden = true;
+toMap.onclick = () => window.scrollTo({top:0, behavior:'smooth'});
+document.body.appendChild(toMap);
+function syncToMap(){ toMap.hidden = !(isNarrow() && mapEl.getBoundingClientRect().bottom < 80); }
+window.addEventListener('scroll', syncToMap, {passive:true}); window.addEventListener('resize', () => { syncToMap(); renderChip(); });
+map.on('click', e => { if (state.placing) placeAt(e.latlng); });
+
+/* ---------- navigation ---------- */
+function goProv(){ state.level='prov'; state.kec=null; state.caseId=null; map.flyToBounds(provBounds, {padding:[20,20], duration:.6}); refresh(); }
+function goKab(){ state.level='kab'; state.kec=null; state.caseId=null; map.flyToBounds(tbBounds, {padding:[24,24], duration:.6}); refresh(); }
+function openKecPopup(name){
+  const f = BUNDLE.kec.features.find(x => x.properties.nama === name);
+  const list = filtered().filter(c => c.kec === name);
+  const rows = list.map(c => `<li><button type="button" data-pcase="${esc(c.id)}"><i class="dot" style="background:var(${statusVar(c.status)})"></i><span><b>${esc(c.judul)}</b><small>Kp. ${esc(c.kampung)} · ${esc(c.status)}</small></span></button></li>`).join('');
+  const html = `<div class="pop"><span class="eyebrow">Kecamatan</span><h4>${esc(name)}</h4><p style="margin:0 0 6px;color:var(--muted)">${list.length} kasus${state.filter.jenis||state.filter.status||state.filter.tahun ? ' (sesuai saringan)' : ''}</p>${list.length ? `<ul class="plist">${rows}</ul>` : ''}</div>`;
+  const pop = L.popup({maxWidth: 300, offset:[0,-6], autoPanPaddingTopLeft:[60,20], autoPanPaddingBottomRight:[20,20]}).setLatLng(f.properties.lp).setContent(html).openOn(map);
+  const el = pop.getElement();
+  el && el.querySelectorAll('[data-pcase]').forEach(b => b.onclick = () => { map.closePopup(); focusCase(b.dataset.pcase); });
+  revealPanel();
+}
+function revealPanel(){ document.getElementById('panel').scrollTop = 0; }
+function goKec(name){ state.level='kec'; state.kec=name; state.caseId=null; map.flyToBounds(kecByName[name].getBounds(), {padding:[40,40], duration:.6, maxZoom:12.5}); refresh(); revealPanel(); }
+function focusCase(id){
+  const c = state.cases.find(x => x.id === id); if (!c) return;
+  if (state.kec !== c.kec){ state.level='kec'; state.kec=c.kec; }
+  state.caseId = id; refresh();
+  if (isNarrow()) window.scrollTo({top:0, behavior:'smooth'});
+  map.flyTo([c.lat, c.lng], Math.max(map.getZoom(), 12), {duration:.5});
+  caseLayer.eachLayer(m => { if (m._caseId === id) setTimeout(() => m.openPopup(), 520); });
+}
+
+function renderCrumbs(){
+  const el = document.getElementById('crumbs');
+  const parts = [{t:'Lampung', on:goProv, cur: state.level==='prov'}, {t:'Tulang Bawang', on:goKab, cur: state.level==='kab'}];
+  if (state.kec) parts.push({t:'Kec. ' + state.kec, cur:true});
+  el.innerHTML = '';
+  parts.forEach((p, i) => {
+    if (i) { const s = document.createElement('span'); s.className='sep'; s.textContent='›'; el.appendChild(s); }
+    const b = document.createElement('button'); b.textContent = p.t; b.setAttribute('aria-current', p.cur ? 'true' : 'false');
+    if (!p.cur && p.on) b.onclick = p.on; el.appendChild(b);
+  });
+}
+
+/* ---------- panel ---------- */
+function statusBlock(list){
+  const total = list.length || 1;
+  const bars = STATUS.map(s => { const n = list.filter(c => c.status === s.k).length;
+    return n ? `<i style="width:${n/total*100}%;background:var(${s.v})" title="${s.k}: ${n}"></i>` : ''; }).join('');
+  const leg = STATUS.map(s => `<span><i class="dot" style="background:var(${s.v})"></i>${s.k} ${list.filter(c => c.status === s.k).length}</span>`).join('');
+  return `<div><div class="eyebrow" style="margin-bottom:6px">Status penanganan</div><div class="status-bar">${bars}</div><div class="legend">${leg}</div></div>`;
+}
+function kpis(list){
+  const luas = list.reduce((a,c) => a + c.luas, 0), kk = list.reduce((a,c) => a + c.kk, 0);
+  return `<div class="kpis"><div class="kpi"><b>${fmt(list.length)}</b><span>kasus</span></div>
+  <div class="kpi"><b>${fmt(luas)}</b><span>hektare</span></div><div class="kpi"><b>${fmt(kk)}</b><span>KK terdampak</span></div></div>`;
+}
+function filtersHtml(){
+  const f = state.filter;
+  const years = [...new Set(state.cases.map(c => c.tahun))].sort();
+  return `<div class="filters" role="group" aria-label="Saring kasus">
+    <select id="f-jenis" aria-label="Jenis konflik"><option value="">Semua jenis</option>${JENIS.map(j => `<option ${f.jenis===j?'selected':''}>${j}</option>`).join('')}</select>
+    <select id="f-status" aria-label="Status"><option value="">Semua status</option>${STATUS.map(s => `<option ${f.status===s.k?'selected':''}>${s.k}</option>`).join('')}</select>
+    <select id="f-tahun" aria-label="Tahun mulai"><option value="">Semua tahun</option>${years.map(y => `<option value="${y}" ${+f.tahun===y?'selected':''}>Sejak ${y}</option>`).join('')}</select>
+  </div>`;
+}
+function caseCard(c){
+  return `<button class="case" data-case="${esc(c.id)}" aria-pressed="${c.id===state.caseId}">
+    <span class="row"><span class="id">${esc(c.id)}${c.local ? '<span class="local">LOKAL</span>' : ''}</span>
+      <span class="pill"><i class="dot" style="background:var(${statusVar(c.status)})"></i>${esc(c.status)}</span></span>
+    <span class="t">${esc(c.judul)}</span>
+    <span class="meta">${esc(c.jenis)} · ${fmt(c.luas)} ha · ${fmt(c.kk)} KK · sejak ${c.tahun}</span></button>`;
+}
+
+function renderPanel(){
+  const p = document.getElementById('panel');
+  const list = filtered();
+  if (state.draft) { p.innerHTML = formHtml(); bindForm(); return; }
+  let html = '';
+  if (state.level === 'kec'){
+    const kl = list.filter(c => c.kec === state.kec);
+    const byKp = {}; kl.forEach(c => (byKp[c.kampung] ||= []).push(c));
+    const kps = BUNDLE.kampung[state.kec] || [];
+    const quiet = kps.filter(k => !byKp[k]);
+    html += `<div><div class="eyebrow">Kecamatan · ${kps.length} kampung</div><h2 class="scope">${esc(state.kec)}</h2></div>
+      ${kpis(kl)}${filtersHtml()}${kl.length ? statusBlock(kl) : ''}
+      <div>${Object.keys(byKp).sort((a,b) => byKp[b].length - byKp[a].length).map(k => `
+        <div class="kampung"><h3>Kampung ${esc(k)}<span>${byKp[k].length} kasus</span></h3>${byKp[k].map(caseCard).join('')}</div>`).join('')
+        || '<p class="hint">Tidak ada kasus yang cocok dengan saringan di kecamatan ini.</p>'}</div>
+      <p class="hint">Angka di tengah peta adalah jumlah kasus. Titik berwarna adalah lokasi tiap kasus; klik titik untuk detailnya.</p>
+      ${quiet.length ? `<p class="hint">Belum ada laporan: ${quiet.map(esc).join(', ')}.</p>` : ''}
+      <div class="actions"><button class="btn primary" id="add">Catat kasus baru</button><button class="btn" id="back">Kembali ke kabupaten</button></div>`;
+  } else {
+    const counts = countsByKec(list);
+    const rows = Object.entries(counts).sort((a,b) => b[1]-a[1] || a[0].localeCompare(b[0]));
+    const max = Math.max(1, ...rows.map(r => r[1]));
+    html += `<div><div class="eyebrow">Kabupaten · 15 kecamatan · ${Object.values(BUNDLE.kampung).flat().length} kampung</div><h2 class="scope">Tulang Bawang</h2></div>
+      ${kpis(list)}${filtersHtml()}${statusBlock(list)}
+      <div><div class="eyebrow" style="margin-bottom:4px">Kasus per kecamatan</div>
+      <ul class="rank">${rows.map(([k,n]) => `<li><button data-kec="${esc(k)}"><span class="${n?'':'zero'}">${esc(k)}</span>
+        <span class="bar"><i style="width:${n/max*100}%"></i></span><span class="n ${n?'':'zero'}">${n}</span></button></li>`).join('')}</ul></div>
+      <div class="actions"><button class="btn primary" id="add">Catat kasus baru</button></div>
+      <p class="hint">Angka di peta adalah jumlah kasus per kecamatan; klik angka atau wilayahnya untuk membuka kecamatan. Di dalam kecamatan, titik berwarna adalah lokasi tiap kasus.</p>`;
+  }
+  html += `<p class="note">Kasus, pihak, luas, dan jumlah KK di halaman ini adalah <b>data contoh</b> untuk purwarupa. Nama kecamatan dan kampung serta batas wilayah adalah data asli. Titik kasus diletakkan secara acak di dalam kecamatannya. Kasus yang Anda catat tersimpan hanya di peramban ini.</p>`;
+  p.innerHTML = html;
+  p.querySelectorAll('[data-kec]').forEach(b => b.onclick = () => goKec(b.dataset.kec));
+  p.querySelectorAll('[data-case]').forEach(b => b.onclick = () => focusCase(b.dataset.case));
+  const back = p.querySelector('#back'); if (back) back.onclick = goKab;
+  p.querySelector('#add').onclick = startPlacing;
+  ['jenis','status','tahun'].forEach(k => { const s = p.querySelector('#f-'+k); s.onchange = () => { state.filter[k] = s.value; refresh(); }; });
+}
+
+/* ---------- add case ---------- */
+let hintEl = null;
+function startPlacing(){
+  state.placing = true; document.getElementById('map').classList.add('placing'); renderChip();
+  hintEl = document.createElement('div'); hintEl.className = 'map-hint';
+  hintEl.innerHTML = '<span>Klik lokasi kasus di peta</span><button type="button">atau ketik koordinat</button>';
+  L.DomEvent.disableClickPropagation(hintEl);
+  hintEl.querySelector('button').onclick = () => {
+    const c = state.kec ? L.latLng(BUNDLE.kec.features.find(f => f.properties.nama === state.kec).properties.lp) : L.latLng(BUNDLE.kec.features[0].properties.lp);
+    placeAt(c);
+    setTimeout(() => { const el = document.getElementById('n-lat'); el && (el.select(), el.focus()); }, 0);
+  };
+  document.getElementById('map').appendChild(hintEl);
+  if (state.level === 'prov') goKab();
+  if (window.matchMedia('(max-width:860px)').matches) document.getElementById('map').scrollIntoView({behavior:'smooth'});
+}
+function stopPlacing(){ state.placing = false; document.getElementById('map').classList.remove('placing'); if (hintEl) { hintEl.remove(); hintEl = null; } }
+function inRing(pt, ring){ let x=pt[0], y=pt[1], ins=false;
+  for (let i=0, j=ring.length-1; i<ring.length; j=i++){ const xi=ring[i][0], yi=ring[i][1], xj=ring[j][0], yj=ring[j][1];
+    if (((yi>y)!==(yj>y)) && (x < (xj-xi)*(y-yi)/(yj-yi)+xi)) ins=!ins; } return ins; }
+function inGeom(pt, g){ const polys = g.type === 'Polygon' ? [g.coordinates] : g.coordinates;
+  return polys.some(poly => inRing(pt, poly[0]) && !poly.slice(1).some(h => inRing(pt, h))); }
+function placeAt(latlng){
+  const f = BUNDLE.kec.features.find(f => inGeom([latlng.lng, latlng.lat], f.geometry));
+  if (!f) { hintEl && (hintEl.querySelector('span').textContent = 'Di luar Tulang Bawang. Klik di dalam batas kecamatan'); return; }
+  stopPlacing();
+  state.draft = {lat:+latlng.lat.toFixed(6), lng:+latlng.lng.toFixed(6), kec:f.properties.nama};
+  putDraftMarker(latlng);
+  renderPanel(); renderChip();
+  if (isNarrow()) document.getElementById('panel').scrollIntoView({behavior:'smooth', block:'start'});
+}
+function kecAt(lat, lng){ const f = BUNDLE.kec.features.find(f => inGeom([lng, lat], f.geometry)); return f ? f.properties.nama : null; }
+function putDraftMarker(latlng){
+  if (draftMarker) map.removeLayer(draftMarker);
+  draftMarker = L.marker(latlng, {draggable:true, autoPan:true, title:'Geser untuk memindahkan lokasi',
+    icon: L.divIcon({className:'draft-pin', iconSize:[22,22], iconAnchor:[11,11], html:'<span></span>'})}).addTo(map);
+  draftMarker.on('dragend', () => { const ll = draftMarker.getLatLng(); setDraftLocation(ll.lat, ll.lng, 'drag'); });
+}
+// Update the draft's location from a drag or typed coordinates; keeps the rest of the form intact.
+function setDraftLocation(lat, lng, source){
+  const d = state.draft; if (!d) return;
+  const q = id => document.getElementById(id);
+  const msg = q('n-loc');
+  if (!isFinite(lat) || !isFinite(lng) || lat < -90 || lat > 90 || lng < -180 || lng > 180){ msg.textContent = 'Koordinat tidak valid. Contoh: -4.4123, 105.6789'; msg.dataset.bad = '1'; d.valid = false; return; }
+  const kec = kecAt(lat, lng);
+  d.lat = +lat.toFixed(6); d.lng = +lng.toFixed(6);
+  if (source !== 'input'){ q('n-lat').value = d.lat; q('n-lng').value = d.lng; }
+  if (source !== 'drag') { draftMarker ? draftMarker.setLatLng([d.lat, d.lng]) : putDraftMarker([d.lat, d.lng]); }
+  if (!kec){ msg.textContent = 'Titik ini di luar Kabupaten Tulang Bawang.'; msg.dataset.bad = '1'; d.valid = false; return; }
+  d.valid = true; msg.dataset.bad = ''; msg.textContent = 'Kec. ' + kec;
+  if (kec !== d.kec){
+    d.kec = kec;
+    q('n-kampung').innerHTML = (BUNDLE.kampung[kec] || []).map(k => `<option>${esc(k)}</option>`).join('');
+  }
+}
+function formHtml(){
+  const d = state.draft, kps = BUNDLE.kampung[d.kec] || [];
+  return `<div><div class="eyebrow">Kasus baru</div><h2 class="scope">Catat konflik agraria</h2>
+    <p class="hint" style="margin-top:4px">Geser pin di peta, atau ketik koordinatnya. Bisa juga tempel "lat, lng" dari Google Maps ke kolom Latitude.</p></div>
+  <form class="add" id="addform" novalidate>
+    <label>Latitude<input id="n-lat" inputmode="decimal" autocomplete="off" value="${d.lat}"></label>
+    <label>Longitude<input id="n-lng" inputmode="decimal" autocomplete="off" value="${d.lng}"></label>
+    <p class="hint full" id="n-loc">Kec. ${esc(d.kec)}</p>
+    <label class="full">Kampung<select id="n-kampung">${kps.map(k => `<option>${esc(k)}</option>`).join('')}</select></label>
+    <label class="full">Ringkasan konflik<input id="n-judul" maxlength="120" placeholder="mis. Klaim lahan kebun warga di dalam HGU"></label>
+    <label>Jenis<select id="n-jenis">${JENIS.map(j => `<option>${j}</option>`).join('')}</select></label>
+    <label>Status<select id="n-status">${STATUS.map(s => `<option>${s.k}</option>`).join('')}</select></label>
+    <label class="full">Pihak lawan<input id="n-pihak" maxlength="80" placeholder="mis. Perusahaan perkebunan"></label>
+    <label>Luas (ha)<input id="n-luas" type="number" min="0" step="1" inputmode="numeric"></label>
+    <label>KK terdampak<input id="n-kk" type="number" min="0" step="1" inputmode="numeric"></label>
+    <label>Tahun mulai<input id="n-tahun" type="number" min="1960" max="2026" value="2026" inputmode="numeric"></label>
+    <p class="err" id="n-err" hidden></p>
+    <div class="actions full"><button class="btn primary" type="submit">Simpan kasus</button><button class="btn" type="button" id="n-cancel">Batal</button></div>
+  </form>`;
+}
+function bindForm(){
+  const q = id => document.getElementById(id);
+  const onCoord = () => {
+    let la = q('n-lat').value.trim(), lo = q('n-lng').value.trim();
+    // "-4.41, 105.67" pasted into one field (Google Maps style, dot decimals) → split into both fields
+    const pair = la.match(/^(-?\d+(?:\.\d+)?)\s*[,;\s]\s*(-?\d+(?:\.\d+)?)$/);
+    if (pair) { la = pair[1]; lo = pair[2]; q('n-lat').value = la; q('n-lng').value = lo; }
+    setDraftLocation(parseFloat(la.replace(',', '.')), parseFloat(lo.replace(',', '.')), 'input');
+  };
+  q('n-lat').addEventListener('input', onCoord); q('n-lng').addEventListener('input', onCoord);
+  q('n-lat').addEventListener('change', () => { if (state.draft && state.draft.valid !== false) map.panTo([state.draft.lat, state.draft.lng]); });
+  q('n-lng').addEventListener('change', () => { if (state.draft && state.draft.valid !== false) map.panTo([state.draft.lat, state.draft.lng]); });
+  q('n-cancel').onclick = () => { state.draft = null; if (draftMarker) { map.removeLayer(draftMarker); draftMarker = null; } renderPanel(); };
+  q('addform').addEventListener('submit', e => {
+    e.preventDefault();
+    const judul = q('n-judul').value.trim(), pihak = q('n-pihak').value.trim();
+    const luas = Math.round(+q('n-luas').value), kk = Math.round(+q('n-kk').value), tahun = Math.round(+q('n-tahun').value);
+    const err = q('n-err');
+    if (!judul || !pihak) { err.textContent = 'Isi ringkasan konflik dan pihak lawan.'; err.hidden = false; return; }
+    if (!(tahun >= 1960 && tahun <= 2026)) { err.textContent = 'Tahun mulai harus antara 1960 dan 2026.'; err.hidden = false; return; }
+    const d = state.draft;
+    if (d.valid === false) { err.textContent = 'Perbaiki lokasi dulu: koordinat harus berada di dalam Tulang Bawang.'; err.hidden = false; return; }
+    const local = loadLocal();
+    const c = {id:`KA-${tahun}-L${String(local.length+1).padStart(2,'0')}`, kec:d.kec, kampung:q('n-kampung').value, jenis:q('n-jenis').value,
+      judul, pihak, luas: luas||0, kk: kk||0, status:q('n-status').value, tahun, lat:d.lat, lng:d.lng};
+    local.push(c); const ok = saveLocal(local);
+    state.cases.push({...c, local:true});
+    state.draft = null; if (draftMarker) { map.removeLayer(draftMarker); draftMarker = null; }
+    state.level = 'kec'; state.kec = c.kec; state.caseId = c.id;
+    refresh(); focusCase(c.id);
+    if (!ok) { const p = document.getElementById('panel'); p.insertAdjacentHTML('afterbegin', '<p class="hint">Peramban ini tidak mengizinkan penyimpanan, jadi kasus akan hilang saat halaman ditutup.</p>'); }
+  });
+  q('n-judul').focus();
+}
+
+/* ---------- legend control ---------- */
+const key = L.control({position:'bottomleft'});
+key.onAdd = () => { const d = L.DomUtil.create('div','scale-key'); d.id = 'scale-key'; return d; };
+key.addTo(map);
+function renderKey(){
+  const counts = countsByKec(filtered()), max = Math.max(1, ...Object.values(counts));
+  document.getElementById('scale-key').innerHTML = `Kasus per kecamatan<div class="ramp">${['--r-empty','--r0','--r1','--r2','--r3','--r4'].map(v => `<i style="background:var(${v})"></i>`).join('')}</div><div class="ticks"><span>0</span><span>${max}</span></div>`;
+}
+
+function refresh(){ renderCrumbs(); drawKec(); renderPanel(); renderKey(); renderChip(); syncZoomClass(); }
+map.fitBounds(tbBounds, {padding:[24,24]});
+refresh();
+function fitInitial(){ map.invalidateSize(); if (state.level === 'kab' && !state.kec) map.fitBounds(tbBounds, {padding:[24,24]}); }
+requestAnimationFrame(fitInitial);
+window.addEventListener('load', fitInitial, {once:true});
+if (window.ResizeObserver){ let first = true; new ResizeObserver(() => { if (first) { first = false; fitInitial(); } else map.invalidateSize(); }).observe(document.getElementById('map')); }
+const mq = window.matchMedia('(prefers-color-scheme: dark)');
+mq.addEventListener && mq.addEventListener('change', () => { provLayer.setStyle(f => ({color: css('--land-line'), weight:1, fillColor: css('--land'), fillOpacity: f.properties.nama === 'Tulang Bawang' ? 0 : 1})); drawKec(); });
+new MutationObserver(() => { provLayer.setStyle(f => ({color: css('--land-line'), weight:1, fillColor: css('--land'), fillOpacity: f.properties.nama === 'Tulang Bawang' ? 0 : 1})); drawKec(); })
+  .observe(document.documentElement, {attributes:true, attributeFilter:['data-theme']});
+</script>
+
+</body>
+</html>

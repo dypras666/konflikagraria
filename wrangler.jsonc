@@ -1,0 +1,12 @@
+{
+  // Situs statis di Cloudflare Workers (Static Assets) — gratis, tanpa kode server.
+  "name": "konflik-agraria-tuba",
+  "account_id": "74f3e9fedbfda0b6270cc49e0fa4ffec",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./site"
+  },
+  "routes": [
+    { "pattern": "konflikagraria.garudanexa.com", "custom_domain": true }
+  ]
+}
