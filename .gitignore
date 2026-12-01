@@ -1,5 +1,8 @@
 .wrangler/
 node_modules/
 tools/app.js
+storage/cases.json
+storage/konflik.sqlite*
+storage/uploads/
 .DS_Store
 __pycache__/
